@@ -263,6 +263,13 @@ module Orb
                 #   @return [Integer, nil]
                 optional :net_terms, Integer, nil?: true
 
+                # @!attribute payment_external_id
+                #   An optional external ID to associate with the payment. Only applicable when
+                #   `mark_as_paid` is true.
+                #
+                #   @return [String, nil]
+                optional :payment_external_id, String, nil?: true
+
                 # @!attribute require_successful_payment
                 #   If true, the new credit block will require that the corresponding invoice is
                 #   paid before it can be drawn down from.
@@ -270,7 +277,7 @@ module Orb
                 #   @return [Boolean, nil]
                 optional :require_successful_payment, Orb::Internal::Type::Boolean
 
-                # @!method initialize(auto_collection:, custom_due_date: nil, invoice_date: nil, item_id: nil, mark_as_paid: nil, memo: nil, net_terms: nil, require_successful_payment: nil)
+                # @!method initialize(auto_collection:, custom_due_date: nil, invoice_date: nil, item_id: nil, mark_as_paid: nil, memo: nil, net_terms: nil, payment_external_id: nil, require_successful_payment: nil)
                 #   Some parameter documentations has been truncated, see
                 #   {Orb::Models::Customers::Credits::LedgerCreateEntryParams::Body::Increment::InvoiceSettings}
                 #   for more details.
@@ -293,6 +300,8 @@ module Orb
                 #   @param memo [String, nil] An optional memo to display on the invoice.
                 #
                 #   @param net_terms [Integer, nil] The number of days until the invoice is due, counting the start date as day 1, s
+                #
+                #   @param payment_external_id [String, nil] An optional external ID to associate with the payment. Only applicable when `mar
                 #
                 #   @param require_successful_payment [Boolean] If true, the new credit block will require that the corresponding invoice is pai
 

@@ -441,6 +441,11 @@ module Orb
                 sig { returns(T.nilable(Integer)) }
                 attr_accessor :net_terms
 
+                # An optional external ID to associate with the payment. Only applicable when
+                # `mark_as_paid` is true.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :payment_external_id
+
                 # If true, the new credit block will require that the corresponding invoice is
                 # paid before it can be drawn down from.
                 sig { returns(T.nilable(T::Boolean)) }
@@ -468,6 +473,7 @@ module Orb
                     mark_as_paid: T::Boolean,
                     memo: T.nilable(String),
                     net_terms: T.nilable(Integer),
+                    payment_external_id: T.nilable(String),
                     require_successful_payment: T::Boolean
                   ).returns(T.attached_class)
                 end
@@ -496,6 +502,9 @@ module Orb
                   # '0' here represents that the invoice is due on issue. You must set either
                   # `net_terms` or `custom_due_date`, but not both.
                   net_terms: nil,
+                  # An optional external ID to associate with the payment. Only applicable when
+                  # `mark_as_paid` is true.
+                  payment_external_id: nil,
                   # If true, the new credit block will require that the corresponding invoice is
                   # paid before it can be drawn down from.
                   require_successful_payment: nil
@@ -518,6 +527,7 @@ module Orb
                       mark_as_paid: T::Boolean,
                       memo: T.nilable(String),
                       net_terms: T.nilable(Integer),
+                      payment_external_id: T.nilable(String),
                       require_successful_payment: T::Boolean
                     }
                   )

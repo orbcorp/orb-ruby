@@ -157,6 +157,7 @@ module Orb
                   mark_as_paid: bool,
                   memo: String?,
                   net_terms: Integer?,
+                  payment_external_id: String?,
                   require_successful_payment: bool
                 }
 
@@ -177,6 +178,8 @@ module Orb
 
                 attr_accessor net_terms: Integer?
 
+                attr_accessor payment_external_id: String?
+
                 attr_reader require_successful_payment: bool?
 
                 def require_successful_payment=: (bool) -> bool
@@ -189,6 +192,7 @@ module Orb
                   ?mark_as_paid: bool,
                   ?memo: String?,
                   ?net_terms: Integer?,
+                  ?payment_external_id: String?,
                   ?require_successful_payment: bool
                 ) -> void
 
@@ -200,6 +204,7 @@ module Orb
                   mark_as_paid: bool,
                   memo: String?,
                   net_terms: Integer?,
+                  payment_external_id: String?,
                   require_successful_payment: bool
                 }
 
