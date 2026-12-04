@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.64.0](https://github.com/orbcorp/orb-ruby/compare/v1.63.0...v1.64.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add optional payment_external_id to add-credits invoice settings ([e32b254](https://github.com/orbcorp/orb-ruby/commit/e32b25409306ff0852ce4c006c999a03f8910a84))
+
 ## [1.63.0](https://github.com/orbcorp/orb-ruby/compare/v1.62.0...v1.63.0) (2026-11-26)
 
 
