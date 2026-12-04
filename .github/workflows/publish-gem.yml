@@ -32,6 +32,12 @@ jobs:
           # RubyGems bundled with this Ruby predates.
           rubygems: latest
       - run: |-
+          # Gemfile.lock pins an old Bundler; under RubyGems 4.x it fails with
+          # `Could not find command "release"` after the gem is pushed. Re-lock to
+          # the Bundler that `rubygems: latest` installed. BUNDLER_VERSION keeps
+          # RubyGems from switching to the locked version for this command.
+          bundler_version="$(ruby -e 'puts Gem::Specification.find_all_by_name("bundler").map(&:version).max')"
+          BUNDLER_VERSION="$bundler_version" bundle update --bundler
           bundle install
 
       - name: Publish to RubyGems.org (trusted publishing)
