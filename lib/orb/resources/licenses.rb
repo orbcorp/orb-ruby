@@ -103,6 +103,43 @@ module Orb
       end
 
       # Some parameter documentations has been truncated, see
+      # {Orb::Models::LicenseBulkSetStateParams} for more details.
+      #
+      # This endpoint sets many licenses on a subscription active or inactive in one
+      # request, 100 at most by default.
+      #
+      # Each operation names a license and the state it should end up in. A license
+      # already in that state is left `unchanged`, so a request can be repeated safely.
+      # The request is all or nothing: if any operation is invalid, nothing is written
+      # and the error lists every invalid operation.
+      #
+      # Setting a license's state replaces what was scheduled for it. Activating cancels
+      # later licenses scheduled for the same external id, and deactivating cancels the
+      # ones that would start on or after the deactivation date.
+      #
+      # @overload bulk_set_state(operations:, subscription_id:, request_options: {})
+      #
+      # @param operations [Array<Orb::Models::LicenseBulkSetStateParams::Operation>] The licenses to set active or inactive, 100 at most by default. A license can ap
+      #
+      # @param subscription_id [String]
+      #
+      # @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Orb::Models::LicenseBulkSetStateResponse]
+      #
+      # @see Orb::Models::LicenseBulkSetStateParams
+      def bulk_set_state(params)
+        parsed, options = Orb::LicenseBulkSetStateParams.dump_request(params)
+        @client.request(
+          method: :post,
+          path: "licenses/bulk",
+          body: parsed,
+          model: Orb::Models::LicenseBulkSetStateResponse,
+          options: options
+        )
+      end
+
+      # Some parameter documentations has been truncated, see
       # {Orb::Models::LicenseDeactivateParams} for more details.
       #
       # This endpoint is used to deactivate an existing license.

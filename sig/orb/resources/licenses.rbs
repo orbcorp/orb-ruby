@@ -29,6 +29,12 @@ module Orb
         ?request_options: Orb::request_opts
       ) -> Orb::Internal::Page[Orb::Models::LicenseListResponse]
 
+      def bulk_set_state: (
+        operations: ::Array[Orb::LicenseBulkSetStateParams::Operation],
+        subscription_id: String,
+        ?request_options: Orb::request_opts
+      ) -> Orb::Models::LicenseBulkSetStateResponse
+
       def deactivate: (
         String license_id,
         ?end_date: Date?,

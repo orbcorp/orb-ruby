@@ -1,0 +1,63 @@
+module Orb
+  module Models
+    type license_bulk_set_state_params =
+      {
+        operations: ::Array[Orb::LicenseBulkSetStateParams::Operation],
+        subscription_id: String
+      }
+      & Orb::Internal::Type::request_parameters
+
+    class LicenseBulkSetStateParams < Orb::Internal::Type::BaseModel
+      extend Orb::Internal::Type::RequestParameters::Converter
+      include Orb::Internal::Type::RequestParameters
+
+      attr_accessor operations: ::Array[Orb::LicenseBulkSetStateParams::Operation]
+
+      attr_accessor subscription_id: String
+
+      def initialize: (
+        operations: ::Array[Orb::LicenseBulkSetStateParams::Operation],
+        subscription_id: String,
+        ?request_options: Orb::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        operations: ::Array[Orb::LicenseBulkSetStateParams::Operation],
+        subscription_id: String,
+        request_options: Orb::RequestOptions
+      }
+
+      type operation =
+        {
+          active: bool,
+          external_license_id: String,
+          license_type_id: String,
+          date: Date?
+        }
+
+      class Operation < Orb::Internal::Type::BaseModel
+        attr_accessor active: bool
+
+        attr_accessor external_license_id: String
+
+        attr_accessor license_type_id: String
+
+        attr_accessor date: Date?
+
+        def initialize: (
+          active: bool,
+          external_license_id: String,
+          license_type_id: String,
+          ?date: Date?
+        ) -> void
+
+        def to_hash: -> {
+          active: bool,
+          external_license_id: String,
+          license_type_id: String,
+          date: Date?
+        }
+      end
+    end
+  end
+end

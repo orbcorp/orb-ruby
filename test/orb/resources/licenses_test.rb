@@ -75,6 +75,24 @@ class Orb::Test::Resources::LicensesTest < Orb::Test::ResourceTest
     end
   end
 
+  def test_bulk_set_state_required_params
+    response =
+      @orb.licenses.bulk_set_state(
+        operations: [{active: true, external_license_id: "x", license_type_id: "license_type_id"}],
+        subscription_id: "subscription_id"
+      )
+
+    assert_pattern do
+      response => Orb::Models::LicenseBulkSetStateResponse
+    end
+
+    assert_pattern do
+      response => {
+        data: ^(Orb::Internal::Type::ArrayOf[Orb::Models::LicenseBulkSetStateResponse::Data])
+      }
+    end
+  end
+
   def test_deactivate
     response = @orb.licenses.deactivate("license_id")
 

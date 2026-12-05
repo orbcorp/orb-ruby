@@ -1,0 +1,121 @@
+module Orb
+  module Models
+    type license_bulk_set_state_response =
+      { data: ::Array[Orb::Models::LicenseBulkSetStateResponse::Data] }
+
+    class LicenseBulkSetStateResponse < Orb::Internal::Type::BaseModel
+      attr_accessor data: ::Array[Orb::Models::LicenseBulkSetStateResponse::Data]
+
+      def initialize: (
+        data: ::Array[Orb::Models::LicenseBulkSetStateResponse::Data]
+      ) -> void
+
+      def to_hash: -> {
+        data: ::Array[Orb::Models::LicenseBulkSetStateResponse::Data]
+      }
+
+      type data =
+        {
+          external_license_id: String,
+          license: Orb::Models::LicenseBulkSetStateResponse::Data::License?,
+          license_type_id: String,
+          result: Orb::Models::LicenseBulkSetStateResponse::Data::result
+        }
+
+      class Data < Orb::Internal::Type::BaseModel
+        attr_accessor external_license_id: String
+
+        attr_accessor license: Orb::Models::LicenseBulkSetStateResponse::Data::License?
+
+        attr_accessor license_type_id: String
+
+        attr_accessor result: Orb::Models::LicenseBulkSetStateResponse::Data::result
+
+        def initialize: (
+          external_license_id: String,
+          license: Orb::Models::LicenseBulkSetStateResponse::Data::License?,
+          license_type_id: String,
+          result: Orb::Models::LicenseBulkSetStateResponse::Data::result
+        ) -> void
+
+        def to_hash: -> {
+          external_license_id: String,
+          license: Orb::Models::LicenseBulkSetStateResponse::Data::License?,
+          license_type_id: String,
+          result: Orb::Models::LicenseBulkSetStateResponse::Data::result
+        }
+
+        type license =
+          {
+            id: String,
+            end_date: Time?,
+            external_license_id: String,
+            license_type_id: String,
+            start_date: Time,
+            status: Orb::Models::LicenseBulkSetStateResponse::Data::License::status,
+            subscription_id: String
+          }
+
+        class License < Orb::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor end_date: Time?
+
+          attr_accessor external_license_id: String
+
+          attr_accessor license_type_id: String
+
+          attr_accessor start_date: Time
+
+          attr_accessor status: Orb::Models::LicenseBulkSetStateResponse::Data::License::status
+
+          attr_accessor subscription_id: String
+
+          def initialize: (
+            id: String,
+            end_date: Time?,
+            external_license_id: String,
+            license_type_id: String,
+            start_date: Time,
+            status: Orb::Models::LicenseBulkSetStateResponse::Data::License::status,
+            subscription_id: String
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            end_date: Time?,
+            external_license_id: String,
+            license_type_id: String,
+            start_date: Time,
+            status: Orb::Models::LicenseBulkSetStateResponse::Data::License::status,
+            subscription_id: String
+          }
+
+          type status = :active | :inactive
+
+          module Status
+            extend Orb::Internal::Type::Enum
+
+            ACTIVE: :active
+            INACTIVE: :inactive
+
+            def self?.values: -> ::Array[Orb::Models::LicenseBulkSetStateResponse::Data::License::status]
+          end
+        end
+
+        type result = :created | :reactivated | :deactivated | :unchanged
+
+        module Result
+          extend Orb::Internal::Type::Enum
+
+          CREATED: :created
+          REACTIVATED: :reactivated
+          DEACTIVATED: :deactivated
+          UNCHANGED: :unchanged
+
+          def self?.values: -> ::Array[Orb::Models::LicenseBulkSetStateResponse::Data::result]
+        end
+      end
+    end
+  end
+end

@@ -75,6 +75,34 @@ module Orb
       )
       end
 
+      # This endpoint sets many licenses on a subscription active or inactive in one
+      # request, 100 at most by default.
+      #
+      # Each operation names a license and the state it should end up in. A license
+      # already in that state is left `unchanged`, so a request can be repeated safely.
+      # The request is all or nothing: if any operation is invalid, nothing is written
+      # and the error lists every invalid operation.
+      #
+      # Setting a license's state replaces what was scheduled for it. Activating cancels
+      # later licenses scheduled for the same external id, and deactivating cancels the
+      # ones that would start on or after the deactivation date.
+      sig do
+        params(
+          operations:
+            T::Array[Orb::LicenseBulkSetStateParams::Operation::OrHash],
+          subscription_id: String,
+          request_options: Orb::RequestOptions::OrHash
+        ).returns(Orb::Models::LicenseBulkSetStateResponse)
+      end
+      def bulk_set_state(
+        # The licenses to set active or inactive, 100 at most by default. A license can
+        # appear only once.
+        operations:,
+        subscription_id:,
+        request_options: {}
+      )
+      end
+
       # This endpoint is used to deactivate an existing license.
       #
       # If an end date is provided, the license will be deactivated at the **start** of

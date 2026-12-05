@@ -359,6 +359,8 @@ module Orb
 
   ItemUpdateParams = Orb::Models::ItemUpdateParams
 
+  LicenseBulkSetStateParams = Orb::Models::LicenseBulkSetStateParams
+
   LicenseCreateParams = Orb::Models::LicenseCreateParams
 
   LicenseDeactivateParams = Orb::Models::LicenseDeactivateParams
