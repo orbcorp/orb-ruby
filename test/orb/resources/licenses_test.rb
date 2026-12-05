@@ -6,7 +6,7 @@ class Orb::Test::Resources::LicensesTest < Orb::Test::ResourceTest
   def test_create_required_params
     response =
       @orb.licenses.create(
-        external_license_id: "external_license_id",
+        external_license_id: "x",
         license_type_id: "license_type_id",
         subscription_id: "subscription_id"
       )

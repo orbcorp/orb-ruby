@@ -42,8 +42,8 @@ class Orb::Test::Resources::EventsTest < Orb::Test::ResourceTest
       @orb.events.ingest(
         events: [
           {
-            event_name: "event_name",
-            idempotency_key: "idempotency_key",
+            event_name: "x",
+            idempotency_key: "x",
             properties: {foo: "bar"},
             timestamp: "2020-12-09T16:09:53Z"
           }
