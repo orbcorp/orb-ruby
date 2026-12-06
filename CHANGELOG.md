@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.65.0](https://github.com/orbcorp/orb-ruby/compare/v1.64.0...v1.65.0) (2026-12-06)
+
+
+### Features
+
+* **api:** add bulk endpoint to set license states active or inactive ([1f7b830](https://github.com/orbcorp/orb-ruby/commit/1f7b830ba864df2a49842297ba8941c4e4981109))
+* **api:** api update ([1f7b830](https://github.com/orbcorp/orb-ruby/commit/1f7b830ba864df2a49842297ba8941c4e4981109))
+
 ## [1.64.0](https://github.com/orbcorp/orb-ruby/compare/v1.63.0...v1.64.0) (2026-12-04)
 
 
