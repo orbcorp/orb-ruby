@@ -324,7 +324,12 @@ module Orb
             #   @return [Orb::Models::CustomerTaxID, nil]
             optional :tax_id, -> { Orb::CustomerTaxID }, nil?: true
 
-            # @!method initialize(auto_collection: nil, billing_address: nil, billing_entity_id: nil, default_payment_method_id: nil, email: nil, email_delivery: nil, external_customer_id: nil, metadata: nil, name: nil, payment_provider: nil, payment_provider_id: nil, shipping_address: nil, tax_id: nil)
+            # @!attribute tax_ids
+            #
+            #   @return [Array<Orb::Models::CustomerTaxID>, nil]
+            optional :tax_ids, -> { Orb::Internal::Type::ArrayOf[Orb::CustomerTaxID] }, nil?: true
+
+            # @!method initialize(auto_collection: nil, billing_address: nil, billing_entity_id: nil, default_payment_method_id: nil, email: nil, email_delivery: nil, external_customer_id: nil, metadata: nil, name: nil, payment_provider: nil, payment_provider_id: nil, shipping_address: nil, tax_id: nil, tax_ids: nil)
             #   Some parameter documentations has been truncated, see
             #   {Orb::Models::Webhooks::CustomerEditedStandardWebhookEvent::Properties::PreviousAttributes}
             #   for more details.
@@ -358,6 +363,8 @@ module Orb
             #   @param shipping_address [Orb::Models::Address, nil]
             #
             #   @param tax_id [Orb::Models::CustomerTaxID, nil] Tax IDs are commonly required to be displayed on customer invoices, which are ad
+            #
+            #   @param tax_ids [Array<Orb::Models::CustomerTaxID>, nil]
           end
         end
 

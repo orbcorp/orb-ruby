@@ -82,7 +82,8 @@ module Orb
             payment_provider: String?,
             payment_provider_id: String?,
             shipping_address: Orb::Address?,
-            tax_id: Orb::CustomerTaxID?
+            tax_id: Orb::CustomerTaxID?,
+            tax_ids: ::Array[Orb::CustomerTaxID]?
           }
 
         class PreviousAttributes < Orb::Internal::Type::BaseModel
@@ -112,6 +113,8 @@ module Orb
 
           attr_accessor tax_id: Orb::CustomerTaxID?
 
+          attr_accessor tax_ids: ::Array[Orb::CustomerTaxID]?
+
           def initialize: (
             ?auto_collection: bool?,
             ?billing_address: Orb::Address?,
@@ -125,7 +128,8 @@ module Orb
             ?payment_provider: String?,
             ?payment_provider_id: String?,
             ?shipping_address: Orb::Address?,
-            ?tax_id: Orb::CustomerTaxID?
+            ?tax_id: Orb::CustomerTaxID?,
+            ?tax_ids: ::Array[Orb::CustomerTaxID]?
           ) -> void
 
           def to_hash: -> {
@@ -141,7 +145,8 @@ module Orb
             payment_provider: String?,
             payment_provider_id: String?,
             shipping_address: Orb::Address?,
-            tax_id: Orb::CustomerTaxID?
+            tax_id: Orb::CustomerTaxID?,
+            tax_ids: ::Array[Orb::CustomerTaxID]?
           }
         end
       end

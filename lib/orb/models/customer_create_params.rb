@@ -289,6 +289,14 @@ module Orb
       #   @return [Orb::Models::CustomerTaxID, nil]
       optional :tax_id, -> { Orb::CustomerTaxID }, nil?: true
 
+      # @!attribute tax_ids
+      #   Every tax ID for a customer that holds more than one, for example a federal and
+      #   a provincial registration. Replaces all of the customer's tax IDs when sent;
+      #   can't be sent with `tax_id`.
+      #
+      #   @return [Array<Orb::Models::CustomerTaxID>, nil]
+      optional :tax_ids, -> { Orb::Internal::Type::ArrayOf[Orb::CustomerTaxID] }, nil?: true
+
       # @!attribute timezone
       #   A timezone identifier from the IANA timezone database, such as
       #   `"America/Los_Angeles"`. This defaults to your account's timezone if not set.
@@ -297,7 +305,7 @@ module Orb
       #   @return [String, nil]
       optional :timezone, String, nil?: true
 
-      # @!method initialize(email:, name:, accounting_sync_configuration: nil, additional_emails: nil, auto_collection: nil, auto_issuance: nil, billing_address: nil, billing_entity_id: nil, currency: nil, email_delivery: nil, external_customer_id: nil, hierarchy: nil, metadata: nil, payment_configuration: nil, payment_provider: nil, payment_provider_id: nil, reporting_configuration: nil, shipping_address: nil, tax_configuration: nil, tax_id: nil, timezone: nil, request_options: {})
+      # @!method initialize(email:, name:, accounting_sync_configuration: nil, additional_emails: nil, auto_collection: nil, auto_issuance: nil, billing_address: nil, billing_entity_id: nil, currency: nil, email_delivery: nil, external_customer_id: nil, hierarchy: nil, metadata: nil, payment_configuration: nil, payment_provider: nil, payment_provider_id: nil, reporting_configuration: nil, shipping_address: nil, tax_configuration: nil, tax_id: nil, tax_ids: nil, timezone: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Orb::Models::CustomerCreateParams} for more details.
       #
@@ -340,6 +348,8 @@ module Orb
       #   @param tax_configuration [Orb::Models::NewAvalaraTaxConfiguration, Orb::Models::NewTaxJarConfiguration, Orb::Models::NewSphereConfiguration, Orb::Models::CustomerCreateParams::TaxConfiguration::Numeral, Orb::Models::CustomerCreateParams::TaxConfiguration::Anrok, Orb::Models::CustomerCreateParams::TaxConfiguration::Stripe, nil]
       #
       #   @param tax_id [Orb::Models::CustomerTaxID, nil] Tax IDs are commonly required to be displayed on customer invoices, which are ad
+      #
+      #   @param tax_ids [Array<Orb::Models::CustomerTaxID>, nil] Every tax ID for a customer that holds more than one, for example a federal and
       #
       #   @param timezone [String, nil] A timezone identifier from the IANA timezone database, such as `"America/Los_Ang
       #

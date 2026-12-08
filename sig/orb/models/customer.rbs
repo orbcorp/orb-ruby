@@ -22,6 +22,7 @@ module Orb
         portal_url: String?,
         shipping_address: Orb::Address?,
         tax_id: Orb::CustomerTaxID?,
+        tax_ids: ::Array[Orb::CustomerTaxID],
         timezone: String,
         accounting_sync_configuration: Orb::Customer::AccountingSyncConfiguration?,
         automatic_tax_enabled: bool?,
@@ -72,6 +73,8 @@ module Orb
 
       attr_accessor tax_id: Orb::CustomerTaxID?
 
+      attr_accessor tax_ids: ::Array[Orb::CustomerTaxID]
+
       attr_accessor timezone: String
 
       attr_accessor accounting_sync_configuration: Orb::Customer::AccountingSyncConfiguration?
@@ -107,6 +110,7 @@ module Orb
         portal_url: String?,
         shipping_address: Orb::Address?,
         tax_id: Orb::CustomerTaxID?,
+        tax_ids: ::Array[Orb::CustomerTaxID],
         timezone: String,
         ?accounting_sync_configuration: Orb::Customer::AccountingSyncConfiguration?,
         ?automatic_tax_enabled: bool?,
@@ -137,6 +141,7 @@ module Orb
         portal_url: String?,
         shipping_address: Orb::Address?,
         tax_id: Orb::CustomerTaxID?,
+        tax_ids: ::Array[Orb::CustomerTaxID],
         timezone: String,
         accounting_sync_configuration: Orb::Customer::AccountingSyncConfiguration?,
         automatic_tax_enabled: bool?,

@@ -44,6 +44,7 @@ module Orb
           customer: Orb::CustomerMinified,
           customer_balance_transactions: ::Array[Orb::ChangedSubscriptionResources::CreatedInvoice::CustomerBalanceTransaction],
           customer_tax_id: Orb::CustomerTaxID?,
+          customer_tax_ids: ::Array[Orb::CustomerTaxID],
           discount: top,
           discounts: ::Array[Orb::Models::invoice_level_discount],
           due_date: Time?,
@@ -104,6 +105,8 @@ module Orb
         attr_accessor customer_balance_transactions: ::Array[Orb::ChangedSubscriptionResources::CreatedInvoice::CustomerBalanceTransaction]
 
         attr_accessor customer_tax_id: Orb::CustomerTaxID?
+
+        attr_accessor customer_tax_ids: ::Array[Orb::CustomerTaxID]
 
         attr_accessor discount: top
 
@@ -189,6 +192,7 @@ module Orb
           customer: Orb::CustomerMinified,
           customer_balance_transactions: ::Array[Orb::ChangedSubscriptionResources::CreatedInvoice::CustomerBalanceTransaction],
           customer_tax_id: Orb::CustomerTaxID?,
+          customer_tax_ids: ::Array[Orb::CustomerTaxID],
           discount: top,
           discounts: ::Array[Orb::Models::invoice_level_discount],
           due_date: Time?,
@@ -239,6 +243,7 @@ module Orb
           customer: Orb::CustomerMinified,
           customer_balance_transactions: ::Array[Orb::ChangedSubscriptionResources::CreatedInvoice::CustomerBalanceTransaction],
           customer_tax_id: Orb::CustomerTaxID?,
+          customer_tax_ids: ::Array[Orb::CustomerTaxID],
           discount: top,
           discounts: ::Array[Orb::Models::invoice_level_discount],
           due_date: Time?,

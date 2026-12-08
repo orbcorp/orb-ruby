@@ -518,6 +518,11 @@ module Orb
           end
           attr_writer :customer_tax_id
 
+          # Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+          # code.
+          sig { returns(T::Array[Orb::CustomerTaxID]) }
+          attr_accessor :customer_tax_ids
+
           # When the invoice payment is due. The due date is null if the invoice is not yet
           # finalized.
           sig { returns(T.nilable(Time)) }
@@ -693,6 +698,7 @@ module Orb
                   Orb::Webhooks::SalesOrderAccountingSyncSucceededStandardWebhookEvent::Invoice::CustomerBalanceTransaction::OrHash
                 ],
               customer_tax_id: T.nilable(Orb::CustomerTaxID::OrHash),
+              customer_tax_ids: T::Array[Orb::CustomerTaxID::OrHash],
               due_date: T.nilable(Time),
               eligible_to_issue_at: T.nilable(Time),
               hosted_invoice_url: T.nilable(String),
@@ -894,6 +900,9 @@ module Orb
             # | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
             # | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
             customer_tax_id:,
+            # Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+            # code.
+            customer_tax_ids:,
             # When the invoice payment is due. The due date is null if the invoice is not yet
             # finalized.
             due_date:,
@@ -995,6 +1004,7 @@ module Orb
                     Orb::Webhooks::SalesOrderAccountingSyncSucceededStandardWebhookEvent::Invoice::CustomerBalanceTransaction
                   ],
                 customer_tax_id: T.nilable(Orb::CustomerTaxID),
+                customer_tax_ids: T::Array[Orb::CustomerTaxID],
                 due_date: T.nilable(Time),
                 eligible_to_issue_at: T.nilable(Time),
                 hosted_invoice_url: T.nilable(String),

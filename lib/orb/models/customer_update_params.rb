@@ -307,7 +307,15 @@ module Orb
       #   @return [Orb::Models::CustomerTaxID, nil]
       optional :tax_id, -> { Orb::CustomerTaxID }, nil?: true
 
-      # @!method initialize(customer_id:, accounting_sync_configuration: nil, additional_emails: nil, auto_collection: nil, auto_issuance: nil, billing_address: nil, billing_entity_id: nil, currency: nil, default_payment_method_id: nil, email: nil, email_delivery: nil, external_customer_id: nil, hierarchy: nil, metadata: nil, name: nil, payment_configuration: nil, payment_provider: nil, payment_provider_id: nil, reporting_configuration: nil, shipping_address: nil, tax_configuration: nil, tax_id: nil, request_options: {})
+      # @!attribute tax_ids
+      #   Every tax ID for a customer that holds more than one, for example a federal and
+      #   a provincial registration. Replaces all of the customer's tax IDs when sent;
+      #   can't be sent with `tax_id`.
+      #
+      #   @return [Array<Orb::Models::CustomerTaxID>, nil]
+      optional :tax_ids, -> { Orb::Internal::Type::ArrayOf[Orb::CustomerTaxID] }, nil?: true
+
+      # @!method initialize(customer_id:, accounting_sync_configuration: nil, additional_emails: nil, auto_collection: nil, auto_issuance: nil, billing_address: nil, billing_entity_id: nil, currency: nil, default_payment_method_id: nil, email: nil, email_delivery: nil, external_customer_id: nil, hierarchy: nil, metadata: nil, name: nil, payment_configuration: nil, payment_provider: nil, payment_provider_id: nil, reporting_configuration: nil, shipping_address: nil, tax_configuration: nil, tax_id: nil, tax_ids: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Orb::Models::CustomerUpdateParams} for more details.
       #
@@ -354,6 +362,8 @@ module Orb
       #   @param tax_configuration [Orb::Models::NewAvalaraTaxConfiguration, Orb::Models::NewTaxJarConfiguration, Orb::Models::NewSphereConfiguration, Orb::Models::CustomerUpdateParams::TaxConfiguration::Numeral, Orb::Models::CustomerUpdateParams::TaxConfiguration::Anrok, Orb::Models::CustomerUpdateParams::TaxConfiguration::Stripe, nil]
       #
       #   @param tax_id [Orb::Models::CustomerTaxID, nil] Tax IDs are commonly required to be displayed on customer invoices, which are ad
+      #
+      #   @param tax_ids [Array<Orb::Models::CustomerTaxID>, nil] Every tax ID for a customer that holds more than one, for example a federal and
       #
       #   @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}]
 

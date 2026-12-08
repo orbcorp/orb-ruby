@@ -227,6 +227,11 @@ module Orb
       end
       attr_writer :customer_tax_id
 
+      # Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+      # code.
+      sig { returns(T::Array[Orb::CustomerTaxID]) }
+      attr_accessor :customer_tax_ids
+
       # This field is deprecated in favor of `discounts`. If a `discounts` list is
       # provided, the first discount in the list will be returned. If the list is empty,
       # `None` will be returned.
@@ -438,6 +443,7 @@ module Orb
               Orb::Models::InvoiceFetchUpcomingResponse::CustomerBalanceTransaction::OrHash
             ],
           customer_tax_id: T.nilable(Orb::CustomerTaxID::OrHash),
+          customer_tax_ids: T::Array[Orb::CustomerTaxID::OrHash],
           discount: T.anything,
           discounts:
             T::Array[
@@ -658,6 +664,9 @@ module Orb
         # | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
         # | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
         customer_tax_id:,
+        # Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+        # code.
+        customer_tax_ids:,
         # This field is deprecated in favor of `discounts`. If a `discounts` list is
         # provided, the first discount in the list will be returned. If the list is empty,
         # `None` will be returned.
@@ -775,6 +784,7 @@ module Orb
                 Orb::Models::InvoiceFetchUpcomingResponse::CustomerBalanceTransaction
               ],
             customer_tax_id: T.nilable(Orb::CustomerTaxID),
+            customer_tax_ids: T::Array[Orb::CustomerTaxID],
             discount: T.anything,
             discounts: T::Array[Orb::InvoiceLevelDiscount::Variants],
             due_date: T.nilable(Time),

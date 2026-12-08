@@ -278,6 +278,13 @@ module Orb
           #   @return [Orb::Models::CustomerTaxID, nil]
           required :customer_tax_id, -> { Orb::CustomerTaxID }, nil?: true
 
+          # @!attribute customer_tax_ids
+          #   Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+          #   code.
+          #
+          #   @return [Array<Orb::Models::CustomerTaxID>]
+          required :customer_tax_ids, -> { Orb::Internal::Type::ArrayOf[Orb::CustomerTaxID] }
+
           # @!attribute due_date
           #   When the invoice payment is due. The due date is null if the invoice is not yet
           #   finalized.
@@ -461,7 +468,7 @@ module Orb
           #   @return [Boolean]
           required :will_auto_issue, Orb::Internal::Type::Boolean
 
-          # @!method initialize(id:, amount_due:, auto_collection:, billing_address:, billing_entity_id:, created_at:, credit_notes:, currency:, customer:, customer_balance_transactions:, customer_tax_id:, due_date:, eligible_to_issue_at:, hosted_invoice_url:, invoice_date:, invoice_number:, invoice_pdf:, invoice_source:, issue_failed_at:, issued_at:, memo:, metadata:, paid_at:, payment_attempts:, payment_failed_at:, payment_received_at:, payment_started_at:, scheduled_issue_at:, service_period_end:, service_period_start:, shipping_address:, status:, subscription:, sync_failed_at:, total:, voided_at:, will_auto_issue:)
+          # @!method initialize(id:, amount_due:, auto_collection:, billing_address:, billing_entity_id:, created_at:, credit_notes:, currency:, customer:, customer_balance_transactions:, customer_tax_id:, customer_tax_ids:, due_date:, eligible_to_issue_at:, hosted_invoice_url:, invoice_date:, invoice_number:, invoice_pdf:, invoice_source:, issue_failed_at:, issued_at:, memo:, metadata:, paid_at:, payment_attempts:, payment_failed_at:, payment_received_at:, payment_started_at:, scheduled_issue_at:, service_period_end:, service_period_start:, shipping_address:, status:, subscription:, sync_failed_at:, total:, voided_at:, will_auto_issue:)
           #   Some parameter documentations has been truncated, see
           #   {Orb::Models::Webhooks::InvoiceIssuedSummaryStandardWebhookEvent::Invoice} for
           #   more details.
@@ -490,6 +497,8 @@ module Orb
           #   @param customer_balance_transactions [Array<Orb::Models::Webhooks::InvoiceIssuedSummaryStandardWebhookEvent::Invoice::CustomerBalanceTransaction>]
           #
           #   @param customer_tax_id [Orb::Models::CustomerTaxID, nil] Tax IDs are commonly required to be displayed on customer invoices, which are ad
+          #
+          #   @param customer_tax_ids [Array<Orb::Models::CustomerTaxID>] Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
           #
           #   @param due_date [Time, nil] When the invoice payment is due. The due date is null if the invoice is not yet
           #

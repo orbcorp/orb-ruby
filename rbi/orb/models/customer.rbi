@@ -252,6 +252,10 @@ module Orb
       sig { params(tax_id: T.nilable(Orb::CustomerTaxID::OrHash)).void }
       attr_writer :tax_id
 
+      # Every tax ID the customer holds. `tax_id` is the first of these by code.
+      sig { returns(T::Array[Orb::CustomerTaxID]) }
+      attr_accessor :tax_ids
+
       # A timezone identifier from the IANA timezone database, such as
       # "America/Los_Angeles". This "defaults to your account's timezone if not set.
       # This cannot be changed after customer creation.
@@ -358,6 +362,7 @@ module Orb
           portal_url: T.nilable(String),
           shipping_address: T.nilable(Orb::Address::OrHash),
           tax_id: T.nilable(Orb::CustomerTaxID::OrHash),
+          tax_ids: T::Array[Orb::CustomerTaxID::OrHash],
           timezone: String,
           accounting_sync_configuration:
             T.nilable(Orb::Customer::AccountingSyncConfiguration::OrHash),
@@ -567,6 +572,8 @@ module Orb
         # | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
         # | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
         tax_id:,
+        # Every tax ID the customer holds. `tax_id` is the first of these by code.
+        tax_ids:,
         # A timezone identifier from the IANA timezone database, such as
         # "America/Los_Angeles". This "defaults to your account's timezone if not set.
         # This cannot be changed after customer creation.
@@ -614,6 +621,7 @@ module Orb
             portal_url: T.nilable(String),
             shipping_address: T.nilable(Orb::Address),
             tax_id: T.nilable(Orb::CustomerTaxID),
+            tax_ids: T::Array[Orb::CustomerTaxID],
             timezone: String,
             accounting_sync_configuration:
               T.nilable(Orb::Customer::AccountingSyncConfiguration),

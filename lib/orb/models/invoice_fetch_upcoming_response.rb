@@ -217,6 +217,13 @@ module Orb
       #   @return [Orb::Models::CustomerTaxID, nil]
       required :customer_tax_id, -> { Orb::CustomerTaxID }, nil?: true
 
+      # @!attribute customer_tax_ids
+      #   Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+      #   code.
+      #
+      #   @return [Array<Orb::Models::CustomerTaxID>]
+      required :customer_tax_ids, -> { Orb::Internal::Type::ArrayOf[Orb::CustomerTaxID] }
+
       # @!attribute discount
       #   @deprecated
       #
@@ -456,7 +463,7 @@ module Orb
       #   @return [Boolean]
       required :will_auto_issue, Orb::Internal::Type::Boolean
 
-      # @!method initialize(id:, amount_due:, auto_collection:, billing_address:, billing_entity_id:, created_at:, credit_notes:, currency:, customer:, customer_balance_transactions:, customer_tax_id:, discount:, discounts:, due_date:, eligible_to_issue_at:, hidden_line_item_count:, hosted_invoice_url:, invoice_number:, invoice_pdf:, invoice_source:, issue_failed_at:, issued_at:, line_items:, maximum:, maximum_amount:, memo:, metadata:, minimum:, minimum_amount:, paid_at:, payment_attempts:, payment_failed_at:, payment_received_at:, payment_started_at:, scheduled_issue_at:, service_period_end:, service_period_start:, shipping_address:, status:, subscription:, subtotal:, sync_failed_at:, target_date:, total:, voided_at:, will_auto_issue:)
+      # @!method initialize(id:, amount_due:, auto_collection:, billing_address:, billing_entity_id:, created_at:, credit_notes:, currency:, customer:, customer_balance_transactions:, customer_tax_id:, customer_tax_ids:, discount:, discounts:, due_date:, eligible_to_issue_at:, hidden_line_item_count:, hosted_invoice_url:, invoice_number:, invoice_pdf:, invoice_source:, issue_failed_at:, issued_at:, line_items:, maximum:, maximum_amount:, memo:, metadata:, minimum:, minimum_amount:, paid_at:, payment_attempts:, payment_failed_at:, payment_received_at:, payment_started_at:, scheduled_issue_at:, service_period_end:, service_period_start:, shipping_address:, status:, subscription:, subtotal:, sync_failed_at:, target_date:, total:, voided_at:, will_auto_issue:)
       #   Some parameter documentations has been truncated, see
       #   {Orb::Models::InvoiceFetchUpcomingResponse} for more details.
       #
@@ -481,6 +488,8 @@ module Orb
       #   @param customer_balance_transactions [Array<Orb::Models::InvoiceFetchUpcomingResponse::CustomerBalanceTransaction>]
       #
       #   @param customer_tax_id [Orb::Models::CustomerTaxID, nil] Tax IDs are commonly required to be displayed on customer invoices, which are ad
+      #
+      #   @param customer_tax_ids [Array<Orb::Models::CustomerTaxID>] Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
       #
       #   @param discount [Object] This field is deprecated in favor of `discounts`. If a `discounts` list is provi
       #

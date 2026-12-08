@@ -30,6 +30,7 @@ module Orb
         ?shipping_address: Orb::AddressInput?,
         ?tax_configuration: Orb::Models::CustomerCreateParams::tax_configuration?,
         ?tax_id: Orb::CustomerTaxID?,
+        ?tax_ids: ::Array[Orb::CustomerTaxID]?,
         ?timezone: String?,
         ?request_options: Orb::request_opts
       ) -> Orb::Customer
@@ -57,6 +58,7 @@ module Orb
         ?shipping_address: Orb::AddressInput?,
         ?tax_configuration: Orb::Models::CustomerUpdateParams::tax_configuration?,
         ?tax_id: Orb::CustomerTaxID?,
+        ?tax_ids: ::Array[Orb::CustomerTaxID]?,
         ?request_options: Orb::request_opts
       ) -> Orb::Customer
 
@@ -132,6 +134,7 @@ module Orb
         ?shipping_address: Orb::AddressInput?,
         ?tax_configuration: Orb::Models::CustomerUpdateByExternalIDParams::tax_configuration?,
         ?tax_id: Orb::CustomerTaxID?,
+        ?tax_ids: ::Array[Orb::CustomerTaxID]?,
         ?request_options: Orb::request_opts
       ) -> Orb::Customer
 

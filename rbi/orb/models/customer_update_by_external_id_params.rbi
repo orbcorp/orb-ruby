@@ -332,6 +332,12 @@ module Orb
       sig { params(tax_id: T.nilable(Orb::CustomerTaxID::OrHash)).void }
       attr_writer :tax_id
 
+      # Every tax ID for a customer that holds more than one, for example a federal and
+      # a provincial registration. Replaces all of the customer's tax IDs when sent;
+      # can't be sent with `tax_id`.
+      sig { returns(T.nilable(T::Array[Orb::CustomerTaxID])) }
+      attr_accessor :tax_ids
+
       sig do
         params(
           id: String,
@@ -374,6 +380,7 @@ module Orb
               )
             ),
           tax_id: T.nilable(Orb::CustomerTaxID::OrHash),
+          tax_ids: T.nilable(T::Array[Orb::CustomerTaxID::OrHash]),
           request_options: Orb::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -590,6 +597,10 @@ module Orb
         # | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
         # | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
         tax_id: nil,
+        # Every tax ID for a customer that holds more than one, for example a federal and
+        # a provincial registration. Replaces all of the customer's tax IDs when sent;
+        # can't be sent with `tax_id`.
+        tax_ids: nil,
         request_options: {}
       )
       end
@@ -636,6 +647,7 @@ module Orb
                 )
               ),
             tax_id: T.nilable(Orb::CustomerTaxID),
+            tax_ids: T.nilable(T::Array[Orb::CustomerTaxID]),
             request_options: Orb::RequestOptions
           }
         )

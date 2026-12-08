@@ -23,7 +23,8 @@ module Orb
         reporting_configuration: Orb::NewReportingConfiguration?,
         shipping_address: Orb::AddressInput?,
         tax_configuration: Orb::Models::CustomerUpdateByExternalIDParams::tax_configuration?,
-        tax_id: Orb::CustomerTaxID?
+        tax_id: Orb::CustomerTaxID?,
+        tax_ids: ::Array[Orb::CustomerTaxID]?
       }
       & Orb::Internal::Type::request_parameters
 
@@ -75,6 +76,8 @@ module Orb
 
       attr_accessor tax_id: Orb::CustomerTaxID?
 
+      attr_accessor tax_ids: ::Array[Orb::CustomerTaxID]?
+
       def initialize: (
         id: String,
         ?accounting_sync_configuration: Orb::NewAccountingSyncConfiguration?,
@@ -98,6 +101,7 @@ module Orb
         ?shipping_address: Orb::AddressInput?,
         ?tax_configuration: Orb::Models::CustomerUpdateByExternalIDParams::tax_configuration?,
         ?tax_id: Orb::CustomerTaxID?,
+        ?tax_ids: ::Array[Orb::CustomerTaxID]?,
         ?request_options: Orb::request_opts
       ) -> void
 
@@ -124,6 +128,7 @@ module Orb
         shipping_address: Orb::AddressInput?,
         tax_configuration: Orb::Models::CustomerUpdateByExternalIDParams::tax_configuration?,
         tax_id: Orb::CustomerTaxID?,
+        tax_ids: ::Array[Orb::CustomerTaxID]?,
         request_options: Orb::RequestOptions
       }
 

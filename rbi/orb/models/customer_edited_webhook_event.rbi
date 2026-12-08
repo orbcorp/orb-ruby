@@ -414,6 +414,9 @@ module Orb
           sig { params(tax_id: T.nilable(Orb::CustomerTaxID::OrHash)).void }
           attr_writer :tax_id
 
+          sig { returns(T.nilable(T::Array[Orb::CustomerTaxID])) }
+          attr_accessor :tax_ids
+
           # metadata values are non-null on the wire (deleting a key removes it from
           # storage); the Optional[str] values only exist on the new half of a metadata
           # FieldChange.
@@ -431,7 +434,8 @@ module Orb
               payment_provider: T.nilable(String),
               payment_provider_id: T.nilable(String),
               shipping_address: T.nilable(Orb::Address::OrHash),
-              tax_id: T.nilable(Orb::CustomerTaxID::OrHash)
+              tax_id: T.nilable(Orb::CustomerTaxID::OrHash),
+              tax_ids: T.nilable(T::Array[Orb::CustomerTaxID::OrHash])
             ).returns(T.attached_class)
           end
           def self.new(
@@ -597,7 +601,8 @@ module Orb
             # | Vietnam                | `vn_tin`     | Vietnamese Tax ID Number                                                                                |
             # | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
             # | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
-            tax_id: nil
+            tax_id: nil,
+            tax_ids: nil
           )
           end
 
@@ -616,7 +621,8 @@ module Orb
                 payment_provider: T.nilable(String),
                 payment_provider_id: T.nilable(String),
                 shipping_address: T.nilable(Orb::Address),
-                tax_id: T.nilable(Orb::CustomerTaxID)
+                tax_id: T.nilable(Orb::CustomerTaxID),
+                tax_ids: T.nilable(T::Array[Orb::CustomerTaxID])
               }
             )
           end

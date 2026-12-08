@@ -310,6 +310,12 @@ module Orb
       sig { params(tax_id: T.nilable(Orb::CustomerTaxID::OrHash)).void }
       attr_writer :tax_id
 
+      # Every tax ID for a customer that holds more than one, for example a federal and
+      # a provincial registration. Replaces all of the customer's tax IDs when sent;
+      # can't be sent with `tax_id`.
+      sig { returns(T.nilable(T::Array[Orb::CustomerTaxID])) }
+      attr_accessor :tax_ids
+
       # A timezone identifier from the IANA timezone database, such as
       # `"America/Los_Angeles"`. This defaults to your account's timezone if not set.
       # This cannot be changed after customer creation.
@@ -352,6 +358,7 @@ module Orb
               )
             ),
           tax_id: T.nilable(Orb::CustomerTaxID::OrHash),
+          tax_ids: T.nilable(T::Array[Orb::CustomerTaxID::OrHash]),
           timezone: T.nilable(String),
           request_options: Orb::RequestOptions::OrHash
         ).returns(T.attached_class)
@@ -559,6 +566,10 @@ module Orb
         # | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
         # | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
         tax_id: nil,
+        # Every tax ID for a customer that holds more than one, for example a federal and
+        # a provincial registration. Replaces all of the customer's tax IDs when sent;
+        # can't be sent with `tax_id`.
+        tax_ids: nil,
         # A timezone identifier from the IANA timezone database, such as
         # `"America/Los_Angeles"`. This defaults to your account's timezone if not set.
         # This cannot be changed after customer creation.
@@ -603,6 +614,7 @@ module Orb
                 )
               ),
             tax_id: T.nilable(Orb::CustomerTaxID),
+            tax_ids: T.nilable(T::Array[Orb::CustomerTaxID]),
             timezone: T.nilable(String),
             request_options: Orb::RequestOptions
           }
