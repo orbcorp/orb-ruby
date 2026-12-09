@@ -47,6 +47,15 @@ module Orb
       sig { returns(T.nilable(Orb::NewMinimum::PriceType::OrSymbol)) }
       attr_accessor :price_type
 
+      # If true, the minimum amount is prorated for partial billing periods. If false,
+      # the full minimum amount is enforced in every billing period it applies to.
+      # Defaults to true.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :prorated
+
+      sig { params(prorated: T::Boolean).void }
+      attr_writer :prorated
+
       sig do
         params(
           adjustment_type: Orb::NewMinimum::AdjustmentType::OrSymbol,
@@ -58,7 +67,8 @@ module Orb
           currency: T.nilable(String),
           filters: T.nilable(T::Array[Orb::NewMinimum::Filter::OrHash]),
           is_invoice_level: T::Boolean,
-          price_type: T.nilable(Orb::NewMinimum::PriceType::OrSymbol)
+          price_type: T.nilable(Orb::NewMinimum::PriceType::OrSymbol),
+          prorated: T::Boolean
         ).returns(T.attached_class)
       end
       def self.new(
@@ -80,7 +90,11 @@ module Orb
         # will be applied at the invoice level, possibly to multiple prices.
         is_invoice_level: nil,
         # If set, only prices of the specified type will have the adjustment applied.
-        price_type: nil
+        price_type: nil,
+        # If true, the minimum amount is prorated for partial billing periods. If false,
+        # the full minimum amount is enforced in every billing period it applies to.
+        # Defaults to true.
+        prorated: nil
       )
       end
 
@@ -96,7 +110,8 @@ module Orb
             currency: T.nilable(String),
             filters: T.nilable(T::Array[Orb::NewMinimum::Filter]),
             is_invoice_level: T::Boolean,
-            price_type: T.nilable(Orb::NewMinimum::PriceType::OrSymbol)
+            price_type: T.nilable(Orb::NewMinimum::PriceType::OrSymbol),
+            prorated: T::Boolean
           }
         )
       end

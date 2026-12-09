@@ -62,7 +62,15 @@ module Orb
       #   @return [Symbol, Orb::Models::NewMinimum::PriceType, nil]
       optional :price_type, enum: -> { Orb::NewMinimum::PriceType }, nil?: true
 
-      # @!method initialize(adjustment_type:, item_id:, minimum_amount:, applies_to_all: nil, applies_to_item_ids: nil, applies_to_price_ids: nil, currency: nil, filters: nil, is_invoice_level: nil, price_type: nil)
+      # @!attribute prorated
+      #   If true, the minimum amount is prorated for partial billing periods. If false,
+      #   the full minimum amount is enforced in every billing period it applies to.
+      #   Defaults to true.
+      #
+      #   @return [Boolean, nil]
+      optional :prorated, Orb::Internal::Type::Boolean
+
+      # @!method initialize(adjustment_type:, item_id:, minimum_amount:, applies_to_all: nil, applies_to_item_ids: nil, applies_to_price_ids: nil, currency: nil, filters: nil, is_invoice_level: nil, price_type: nil, prorated: nil)
       #   Some parameter documentations has been truncated, see {Orb::Models::NewMinimum}
       #   for more details.
       #
@@ -85,6 +93,8 @@ module Orb
       #   @param is_invoice_level [Boolean] When false, this adjustment will be applied to a single price. Otherwise, it wil
       #
       #   @param price_type [Symbol, Orb::Models::NewMinimum::PriceType, nil] If set, only prices of the specified type will have the adjustment applied.
+      #
+      #   @param prorated [Boolean] If true, the minimum amount is prorated for partial billing periods. If false, t
 
       # @see Orb::Models::NewMinimum#adjustment_type
       module AdjustmentType

@@ -66,7 +66,14 @@ module Orb
       #   @return [String, nil]
       required :replaces_adjustment_id, String, nil?: true
 
-      # @!method initialize(id:, adjustment_type:, applies_to_price_ids:, filters:, is_invoice_level:, item_id:, minimum_amount:, plan_phase_order:, reason:, replaces_adjustment_id:)
+      # @!attribute prorated
+      #   If true, the minimum amount is prorated for partial billing periods. If false,
+      #   the full minimum amount is enforced in every billing period it applies to.
+      #
+      #   @return [Boolean, nil]
+      optional :prorated, Orb::Internal::Type::Boolean
+
+      # @!method initialize(id:, adjustment_type:, applies_to_price_ids:, filters:, is_invoice_level:, item_id:, minimum_amount:, plan_phase_order:, reason:, replaces_adjustment_id:, prorated: nil)
       #   Some parameter documentations has been truncated, see
       #   {Orb::Models::PlanPhaseMinimumAdjustment} for more details.
       #
@@ -89,6 +96,8 @@ module Orb
       #   @param reason [String, nil] The reason for the adjustment.
       #
       #   @param replaces_adjustment_id [String, nil] The adjustment id this adjustment replaces. This adjustment will take the place
+      #
+      #   @param prorated [Boolean] If true, the minimum amount is prorated for partial billing periods. If false, t
 
       # @see Orb::Models::PlanPhaseMinimumAdjustment#adjustment_type
       module AdjustmentType

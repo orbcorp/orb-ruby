@@ -11,7 +11,8 @@ module Orb
         currency: String?,
         filters: ::Array[Orb::NewMinimum::Filter]?,
         is_invoice_level: bool,
-        price_type: Orb::Models::NewMinimum::price_type?
+        price_type: Orb::Models::NewMinimum::price_type?,
+        prorated: bool
       }
 
     class NewMinimum < Orb::Internal::Type::BaseModel
@@ -37,6 +38,10 @@ module Orb
 
       attr_accessor price_type: Orb::Models::NewMinimum::price_type?
 
+      attr_reader prorated: bool?
+
+      def prorated=: (bool) -> bool
+
       def initialize: (
         adjustment_type: Orb::Models::NewMinimum::adjustment_type,
         item_id: String,
@@ -47,7 +52,8 @@ module Orb
         ?currency: String?,
         ?filters: ::Array[Orb::NewMinimum::Filter]?,
         ?is_invoice_level: bool,
-        ?price_type: Orb::Models::NewMinimum::price_type?
+        ?price_type: Orb::Models::NewMinimum::price_type?,
+        ?prorated: bool
       ) -> void
 
       def to_hash: -> {
@@ -60,7 +66,8 @@ module Orb
         currency: String?,
         filters: ::Array[Orb::NewMinimum::Filter]?,
         is_invoice_level: bool,
-        price_type: Orb::Models::NewMinimum::price_type?
+        price_type: Orb::Models::NewMinimum::price_type?,
+        prorated: bool
       }
 
       type adjustment_type = :minimum

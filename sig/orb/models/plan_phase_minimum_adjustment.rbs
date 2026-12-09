@@ -11,7 +11,8 @@ module Orb
         minimum_amount: String,
         plan_phase_order: Integer?,
         reason: String?,
-        replaces_adjustment_id: String?
+        replaces_adjustment_id: String?,
+        prorated: bool
       }
 
     class PlanPhaseMinimumAdjustment < Orb::Internal::Type::BaseModel
@@ -35,6 +36,10 @@ module Orb
 
       attr_accessor replaces_adjustment_id: String?
 
+      attr_reader prorated: bool?
+
+      def prorated=: (bool) -> bool
+
       def initialize: (
         id: String,
         adjustment_type: Orb::Models::PlanPhaseMinimumAdjustment::adjustment_type,
@@ -45,7 +50,8 @@ module Orb
         minimum_amount: String,
         plan_phase_order: Integer?,
         reason: String?,
-        replaces_adjustment_id: String?
+        replaces_adjustment_id: String?,
+        ?prorated: bool
       ) -> void
 
       def to_hash: -> {
@@ -58,7 +64,8 @@ module Orb
         minimum_amount: String,
         plan_phase_order: Integer?,
         reason: String?,
-        replaces_adjustment_id: String?
+        replaces_adjustment_id: String?,
+        prorated: bool
       }
 
       type adjustment_type = :minimum

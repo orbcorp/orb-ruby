@@ -51,6 +51,14 @@ module Orb
       sig { returns(T.nilable(String)) }
       attr_accessor :replaces_adjustment_id
 
+      # If true, the minimum amount is prorated for partial billing periods. If false,
+      # the full minimum amount is enforced in every billing period it applies to.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :prorated
+
+      sig { params(prorated: T::Boolean).void }
+      attr_writer :prorated
+
       sig do
         params(
           id: String,
@@ -63,7 +71,8 @@ module Orb
           minimum_amount: String,
           plan_phase_order: T.nilable(Integer),
           reason: T.nilable(String),
-          replaces_adjustment_id: T.nilable(String)
+          replaces_adjustment_id: T.nilable(String),
+          prorated: T::Boolean
         ).returns(T.attached_class)
       end
       def self.new(
@@ -87,7 +96,10 @@ module Orb
         reason:,
         # The adjustment id this adjustment replaces. This adjustment will take the place
         # of the replaced adjustment in plan version migrations.
-        replaces_adjustment_id:
+        replaces_adjustment_id:,
+        # If true, the minimum amount is prorated for partial billing periods. If false,
+        # the full minimum amount is enforced in every billing period it applies to.
+        prorated: nil
       )
       end
 
@@ -104,7 +116,8 @@ module Orb
             minimum_amount: String,
             plan_phase_order: T.nilable(Integer),
             reason: T.nilable(String),
-            replaces_adjustment_id: T.nilable(String)
+            replaces_adjustment_id: T.nilable(String),
+            prorated: T::Boolean
           }
         )
       end
