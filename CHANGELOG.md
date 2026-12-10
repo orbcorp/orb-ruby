@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.67.0](https://github.com/orbcorp/orb-ruby/compare/v1.66.0...v1.67.0) (2026-12-10)
+
+
+### Features
+
+* **api:** Add prorated option to minimum adjustments ([2ba5c8e](https://github.com/orbcorp/orb-ruby/commit/2ba5c8ee4511fd21dadd458c61f714dacb1f9468))
+
 ## [1.66.0](https://github.com/orbcorp/orb-ruby/compare/v1.65.0...v1.66.0) (2026-12-09)
 
 
