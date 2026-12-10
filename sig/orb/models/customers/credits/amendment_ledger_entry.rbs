@@ -5,6 +5,7 @@ module Orb
         type amendment_ledger_entry =
           {
             id: String,
+            actor: Orb::Models::Customers::Credits::AmendmentLedgerEntry::actor?,
             amount: Float,
             created_at: Time,
             credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -21,6 +22,8 @@ module Orb
 
         class AmendmentLedgerEntry < Orb::Internal::Type::BaseModel
           attr_accessor id: String
+
+          attr_accessor actor: Orb::Models::Customers::Credits::AmendmentLedgerEntry::actor?
 
           attr_accessor amount: Float
 
@@ -48,6 +51,7 @@ module Orb
 
           def initialize: (
             id: String,
+            actor: Orb::Models::Customers::Credits::AmendmentLedgerEntry::actor?,
             amount: Float,
             created_at: Time,
             credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -64,6 +68,7 @@ module Orb
 
           def to_hash: -> {
             id: String,
+            actor: Orb::Models::Customers::Credits::AmendmentLedgerEntry::actor?,
             amount: Float,
             created_at: Time,
             credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -77,6 +82,95 @@ module Orb
             metadata: ::Hash[Symbol, String],
             starting_balance: Float
           }
+
+          type actor =
+            Orb::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryUserActor
+            | Orb::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryAPIKeyActor
+
+          module Actor
+            extend Orb::Internal::Type::Union
+
+            type ledger_entry_user_actor =
+              {
+                id: String,
+                email: String?,
+                name: String?,
+                type: Orb::Models::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryUserActor::type_
+              }
+
+            class LedgerEntryUserActor < Orb::Internal::Type::BaseModel
+              attr_accessor id: String
+
+              attr_accessor email: String?
+
+              attr_accessor name: String?
+
+              attr_accessor type: Orb::Models::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryUserActor::type_
+
+              def initialize: (
+                id: String,
+                email: String?,
+                name: String?,
+                type: Orb::Models::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryUserActor::type_
+              ) -> void
+
+              def to_hash: -> {
+                id: String,
+                email: String?,
+                name: String?,
+                type: Orb::Models::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryUserActor::type_
+              }
+
+              type type_ = :user
+
+              module Type
+                extend Orb::Internal::Type::Enum
+
+                USER: :user
+
+                def self?.values: -> ::Array[Orb::Models::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryUserActor::type_]
+              end
+            end
+
+            type ledger_entry_api_key_actor =
+              {
+                id: String,
+                name: String?,
+                type: Orb::Models::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryAPIKeyActor::type_
+              }
+
+            class LedgerEntryAPIKeyActor < Orb::Internal::Type::BaseModel
+              attr_accessor id: String
+
+              attr_accessor name: String?
+
+              attr_accessor type: Orb::Models::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryAPIKeyActor::type_
+
+              def initialize: (
+                id: String,
+                name: String?,
+                type: Orb::Models::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryAPIKeyActor::type_
+              ) -> void
+
+              def to_hash: -> {
+                id: String,
+                name: String?,
+                type: Orb::Models::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryAPIKeyActor::type_
+              }
+
+              type type_ = :api_key
+
+              module Type
+                extend Orb::Internal::Type::Enum
+
+                API_KEY: :api_key
+
+                def self?.values: -> ::Array[Orb::Models::Customers::Credits::AmendmentLedgerEntry::Actor::LedgerEntryAPIKeyActor::type_]
+              end
+            end
+
+            def self?.variants: -> ::Array[Orb::Models::Customers::Credits::AmendmentLedgerEntry::actor]
+          end
 
           type entry_status = :committed | :pending
 

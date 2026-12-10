@@ -16,6 +16,18 @@ module Orb
           sig { returns(String) }
           attr_accessor :id
 
+          # The dashboard user or API key that performed the ledger operation, discriminated
+          # by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+          # usage deduction, expiration, top-up, or commitment true-up.
+          sig do
+            returns(
+              T.nilable(
+                Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::Variants
+              )
+            )
+          end
+          attr_accessor :actor
+
           sig { returns(Float) }
           attr_accessor :amount
 
@@ -80,6 +92,13 @@ module Orb
           sig do
             params(
               id: String,
+              actor:
+                T.nilable(
+                  T.any(
+                    Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryUserActor::OrHash,
+                    Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryAPIKeyActor::OrHash
+                  )
+                ),
               amount: Float,
               created_at: Time,
               credit_block: Orb::Customers::Credits::AffectedBlock::OrHash,
@@ -99,6 +118,10 @@ module Orb
           end
           def self.new(
             id:,
+            # The dashboard user or API key that performed the ledger operation, discriminated
+            # by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+            # usage deduction, expiration, top-up, or commitment true-up.
+            actor:,
             amount:,
             created_at:,
             credit_block:,
@@ -123,6 +146,10 @@ module Orb
             override.returns(
               {
                 id: String,
+                actor:
+                  T.nilable(
+                    Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::Variants
+                  ),
                 amount: Float,
                 created_at: Time,
                 credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -142,6 +169,209 @@ module Orb
             )
           end
           def to_hash
+          end
+
+          # The dashboard user or API key that performed the ledger operation, discriminated
+          # by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+          # usage deduction, expiration, top-up, or commitment true-up.
+          module Actor
+            extend Orb::Internal::Type::Union
+
+            Variants =
+              T.type_alias do
+                T.any(
+                  Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryUserActor,
+                  Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryAPIKeyActor
+                )
+              end
+
+            class LedgerEntryUserActor < Orb::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryUserActor,
+                    Orb::Internal::AnyHash
+                  )
+                end
+
+              # The ID of the dashboard user.
+              sig { returns(String) }
+              attr_accessor :id
+
+              # The user's email address. Null when the action was taken by Orb support or no
+              # email is on record.
+              sig { returns(T.nilable(String)) }
+              attr_accessor :email
+
+              # The user's name, or `Orb Support` when the action was taken by Orb support.
+              sig { returns(T.nilable(String)) }
+              attr_accessor :name
+
+              sig do
+                returns(
+                  Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryUserActor::Type::TaggedSymbol
+                )
+              end
+              attr_accessor :type
+
+              sig do
+                params(
+                  id: String,
+                  email: T.nilable(String),
+                  name: T.nilable(String),
+                  type:
+                    Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryUserActor::Type::OrSymbol
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                # The ID of the dashboard user.
+                id:,
+                # The user's email address. Null when the action was taken by Orb support or no
+                # email is on record.
+                email:,
+                # The user's name, or `Orb Support` when the action was taken by Orb support.
+                name:,
+                type:
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    id: String,
+                    email: T.nilable(String),
+                    name: T.nilable(String),
+                    type:
+                      Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryUserActor::Type::TaggedSymbol
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              module Type
+                extend Orb::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryUserActor::Type
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                USER =
+                  T.let(
+                    :user,
+                    Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryUserActor::Type::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryUserActor::Type::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+            end
+
+            class LedgerEntryAPIKeyActor < Orb::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryAPIKeyActor,
+                    Orb::Internal::AnyHash
+                  )
+                end
+
+              # The ID of the API key.
+              sig { returns(String) }
+              attr_accessor :id
+
+              # The name given to the API key. Unchanged if the key has since been revoked.
+              sig { returns(T.nilable(String)) }
+              attr_accessor :name
+
+              sig do
+                returns(
+                  Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryAPIKeyActor::Type::TaggedSymbol
+                )
+              end
+              attr_accessor :type
+
+              sig do
+                params(
+                  id: String,
+                  name: T.nilable(String),
+                  type:
+                    Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryAPIKeyActor::Type::OrSymbol
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                # The ID of the API key.
+                id:,
+                # The name given to the API key. Unchanged if the key has since been revoked.
+                name:,
+                type:
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    id: String,
+                    name: T.nilable(String),
+                    type:
+                      Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryAPIKeyActor::Type::TaggedSymbol
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              module Type
+                extend Orb::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryAPIKeyActor::Type
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                API_KEY =
+                  T.let(
+                    :api_key,
+                    Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryAPIKeyActor::Type::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::LedgerEntryAPIKeyActor::Type::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+            end
+
+            sig do
+              override.returns(
+                T::Array[
+                  Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor::Variants
+                ]
+              )
+            end
+            def self.variants
+            end
           end
 
           module EntryStatus

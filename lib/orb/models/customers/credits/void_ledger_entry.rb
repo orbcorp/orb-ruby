@@ -10,6 +10,14 @@ module Orb
           #   @return [String]
           required :id, String
 
+          # @!attribute actor
+          #   The dashboard user or API key that performed the ledger operation, discriminated
+          #   by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+          #   usage deduction, expiration, top-up, or commitment true-up.
+          #
+          #   @return [Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryUserActor, Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryAPIKeyActor, nil]
+          required :actor, union: -> { Orb::Customers::Credits::VoidLedgerEntry::Actor }, nil?: true
+
           # @!attribute amount
           #
           #   @return [Float]
@@ -84,11 +92,13 @@ module Orb
           #   @return [String, nil]
           required :void_reason, String, nil?: true
 
-          # @!method initialize(id:, amount:, created_at:, credit_block:, currency:, customer:, description:, ending_balance:, entry_status:, entry_type:, ledger_sequence_number:, metadata:, starting_balance:, void_amount:, void_reason:)
+          # @!method initialize(id:, actor:, amount:, created_at:, credit_block:, currency:, customer:, description:, ending_balance:, entry_status:, entry_type:, ledger_sequence_number:, metadata:, starting_balance:, void_amount:, void_reason:)
           #   Some parameter documentations has been truncated, see
           #   {Orb::Models::Customers::Credits::VoidLedgerEntry} for more details.
           #
           #   @param id [String]
+          #
+          #   @param actor [Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryUserActor, Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryAPIKeyActor, nil] The dashboard user or API key that performed the ledger operation, discriminated
           #
           #   @param amount [Float]
           #
@@ -117,6 +127,107 @@ module Orb
           #   @param void_amount [Float]
           #
           #   @param void_reason [String, nil]
+
+          # The dashboard user or API key that performed the ledger operation, discriminated
+          # by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+          # usage deduction, expiration, top-up, or commitment true-up.
+          #
+          # @see Orb::Models::Customers::Credits::VoidLedgerEntry#actor
+          module Actor
+            extend Orb::Internal::Type::Union
+
+            variant -> { Orb::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryUserActor }
+
+            variant -> { Orb::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryAPIKeyActor }
+
+            class LedgerEntryUserActor < Orb::Internal::Type::BaseModel
+              # @!attribute id
+              #   The ID of the dashboard user.
+              #
+              #   @return [String]
+              required :id, String
+
+              # @!attribute email
+              #   The user's email address. Null when the action was taken by Orb support or no
+              #   email is on record.
+              #
+              #   @return [String, nil]
+              required :email, String, nil?: true
+
+              # @!attribute name
+              #   The user's name, or `Orb Support` when the action was taken by Orb support.
+              #
+              #   @return [String, nil]
+              required :name, String, nil?: true
+
+              # @!attribute type
+              #
+              #   @return [Symbol, Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryUserActor::Type]
+              required :type, enum: -> { Orb::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryUserActor::Type }
+
+              # @!method initialize(id:, email:, name:, type:)
+              #   Some parameter documentations has been truncated, see
+              #   {Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryUserActor}
+              #   for more details.
+              #
+              #   @param id [String] The ID of the dashboard user.
+              #
+              #   @param email [String, nil] The user's email address. Null when the action was taken by Orb support or no em
+              #
+              #   @param name [String, nil] The user's name, or `Orb Support` when the action was taken by Orb support.
+              #
+              #   @param type [Symbol, Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryUserActor::Type]
+
+              # @see Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryUserActor#type
+              module Type
+                extend Orb::Internal::Type::Enum
+
+                USER = :user
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+            end
+
+            class LedgerEntryAPIKeyActor < Orb::Internal::Type::BaseModel
+              # @!attribute id
+              #   The ID of the API key.
+              #
+              #   @return [String]
+              required :id, String
+
+              # @!attribute name
+              #   The name given to the API key. Unchanged if the key has since been revoked.
+              #
+              #   @return [String, nil]
+              required :name, String, nil?: true
+
+              # @!attribute type
+              #
+              #   @return [Symbol, Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryAPIKeyActor::Type]
+              required :type, enum: -> { Orb::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryAPIKeyActor::Type }
+
+              # @!method initialize(id:, name:, type:)
+              #   @param id [String] The ID of the API key.
+              #
+              #   @param name [String, nil] The name given to the API key. Unchanged if the key has since been revoked.
+              #
+              #   @param type [Symbol, Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryAPIKeyActor::Type]
+
+              # @see Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryAPIKeyActor#type
+              module Type
+                extend Orb::Internal::Type::Enum
+
+                API_KEY = :api_key
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+            end
+
+            # @!method self.variants
+            #   @return [Array(Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryUserActor, Orb::Models::Customers::Credits::VoidLedgerEntry::Actor::LedgerEntryAPIKeyActor)]
+          end
 
           # @see Orb::Models::Customers::Credits::VoidLedgerEntry#entry_status
           module EntryStatus

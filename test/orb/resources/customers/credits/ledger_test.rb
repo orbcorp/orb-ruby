@@ -34,6 +34,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :increment,
         id: String,
+        actor: Orb::Customers::Credits::IncrementLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -50,6 +51,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :decrement,
         id: String,
+        actor: Orb::Customers::Credits::DecrementLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -68,6 +70,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :expiration_change,
         id: String,
+        actor: Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -84,6 +87,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :credit_block_expiry,
         id: String,
+        actor: Orb::Customers::Credits::CreditBlockExpiryLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -99,6 +103,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :void,
         id: String,
+        actor: Orb::Customers::Credits::VoidLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -116,6 +121,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :void_initiated,
         id: String,
+        actor: Orb::Customers::Credits::VoidInitiatedLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -134,6 +140,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :amendment,
         id: String,
+        actor: Orb::Customers::Credits::AmendmentLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -175,6 +182,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :increment,
         id: String,
+        actor: Orb::Customers::Credits::IncrementLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -191,6 +199,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :decrement,
         id: String,
+        actor: Orb::Customers::Credits::DecrementLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -209,6 +218,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :expiration_change,
         id: String,
+        actor: Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -225,6 +235,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :credit_block_expiry,
         id: String,
+        actor: Orb::Customers::Credits::CreditBlockExpiryLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -240,6 +251,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :void,
         id: String,
+        actor: Orb::Customers::Credits::VoidLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -257,6 +269,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :void_initiated,
         id: String,
+        actor: Orb::Customers::Credits::VoidInitiatedLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -275,6 +288,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :amendment,
         id: String,
+        actor: Orb::Customers::Credits::AmendmentLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -319,6 +333,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :increment,
         id: String,
+        actor: Orb::Customers::Credits::IncrementLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -335,6 +350,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :decrement,
         id: String,
+        actor: Orb::Customers::Credits::DecrementLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -353,6 +369,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :expiration_change,
         id: String,
+        actor: Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -369,6 +386,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :credit_block_expiry,
         id: String,
+        actor: Orb::Customers::Credits::CreditBlockExpiryLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -384,6 +402,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :void,
         id: String,
+        actor: Orb::Customers::Credits::VoidLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -401,6 +420,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :void_initiated,
         id: String,
+        actor: Orb::Customers::Credits::VoidInitiatedLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -419,6 +439,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :amendment,
         id: String,
+        actor: Orb::Customers::Credits::AmendmentLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -466,6 +487,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :increment,
         id: String,
+        actor: Orb::Customers::Credits::IncrementLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -482,6 +504,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :decrement,
         id: String,
+        actor: Orb::Customers::Credits::DecrementLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -500,6 +523,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :expiration_change,
         id: String,
+        actor: Orb::Customers::Credits::ExpirationChangeLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -516,6 +540,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :credit_block_expiry,
         id: String,
+        actor: Orb::Customers::Credits::CreditBlockExpiryLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -531,6 +556,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :void,
         id: String,
+        actor: Orb::Customers::Credits::VoidLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -548,6 +574,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :void_initiated,
         id: String,
+        actor: Orb::Customers::Credits::VoidInitiatedLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
@@ -566,6 +593,7 @@ class Orb::Test::Resources::Customers::Credits::LedgerTest < Orb::Test::Resource
       in {
         entry_type: :amendment,
         id: String,
+        actor: Orb::Customers::Credits::AmendmentLedgerEntry::Actor | nil,
         amount: Float,
         created_at: Time,
         credit_block: Orb::Customers::Credits::AffectedBlock,
