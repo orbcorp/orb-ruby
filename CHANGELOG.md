@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.68.0](https://github.com/orbcorp/orb-ruby/compare/v1.67.0...v1.68.0) (2026-12-11)
+
+
+### Features
+
+* **api:** add actor field to credit ledger entries ([730e2d0](https://github.com/orbcorp/orb-ruby/commit/730e2d09636a0e6297c0262e091ab786abac9fdc))
+
 ## [1.67.0](https://github.com/orbcorp/orb-ruby/compare/v1.66.0...v1.67.0) (2026-12-10)
 
 
