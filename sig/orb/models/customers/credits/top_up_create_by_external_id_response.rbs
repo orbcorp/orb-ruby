@@ -5,7 +5,9 @@ module Orb
         type top_up_create_by_external_id_response =
           {
             id: String,
+            active: bool,
             amount: String,
+            created_at: Time,
             currency: String,
             invoice_settings: Orb::Customers::Credits::TopUpInvoiceSettings,
             per_unit_cost_basis: String,
@@ -17,7 +19,11 @@ module Orb
         class TopUpCreateByExternalIDResponse < Orb::Internal::Type::BaseModel
           attr_accessor id: String
 
+          attr_accessor active: bool
+
           attr_accessor amount: String
+
+          attr_accessor created_at: Time
 
           attr_accessor currency: String
 
@@ -33,7 +39,9 @@ module Orb
 
           def initialize: (
             id: String,
+            active: bool,
             amount: String,
+            created_at: Time,
             currency: String,
             invoice_settings: Orb::Customers::Credits::TopUpInvoiceSettings,
             per_unit_cost_basis: String,
@@ -44,7 +52,9 @@ module Orb
 
           def to_hash: -> {
             id: String,
+            active: bool,
             amount: String,
+            created_at: Time,
             currency: String,
             invoice_settings: Orb::Customers::Credits::TopUpInvoiceSettings,
             per_unit_cost_basis: String,

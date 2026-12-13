@@ -16,9 +16,18 @@ module Orb
           sig { returns(String) }
           attr_accessor :id
 
+          # Whether the top-up is active. A top-up stops being active when it is deactivated
+          # or replaced by a new top-up in the same currency.
+          sig { returns(T::Boolean) }
+          attr_accessor :active
+
           # The amount to increment when the threshold is reached.
           sig { returns(String) }
           attr_accessor :amount
+
+          # The creation time of the top-up in Orb.
+          sig { returns(Time) }
+          attr_accessor :created_at
 
           # The currency or custom pricing unit to use for this top-up. If this is a
           # real-world currency, it must match the customer's invoicing currency.
@@ -64,7 +73,9 @@ module Orb
           sig do
             params(
               id: String,
+              active: T::Boolean,
               amount: String,
+              created_at: Time,
               currency: String,
               invoice_settings:
                 Orb::Customers::Credits::TopUpInvoiceSettings::OrHash,
@@ -79,8 +90,13 @@ module Orb
           end
           def self.new(
             id:,
+            # Whether the top-up is active. A top-up stops being active when it is deactivated
+            # or replaced by a new top-up in the same currency.
+            active:,
             # The amount to increment when the threshold is reached.
             amount:,
+            # The creation time of the top-up in Orb.
+            created_at:,
             # The currency or custom pricing unit to use for this top-up. If this is a
             # real-world currency, it must match the customer's invoicing currency.
             currency:,
@@ -103,7 +119,9 @@ module Orb
             override.returns(
               {
                 id: String,
+                active: T::Boolean,
                 amount: String,
+                created_at: Time,
                 currency: String,
                 invoice_settings: Orb::Customers::Credits::TopUpInvoiceSettings,
                 per_unit_cost_basis: String,

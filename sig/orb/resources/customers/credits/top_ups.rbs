@@ -19,6 +19,7 @@ module Orb
           def list: (
             String customer_id,
             ?cursor: String?,
+            ?include_inactive: bool,
             ?limit: Integer,
             ?request_options: Orb::request_opts
           ) -> Orb::Internal::Page[Orb::Models::Customers::Credits::TopUpListResponse]
@@ -51,6 +52,7 @@ module Orb
           def list_by_external_id: (
             String external_customer_id,
             ?cursor: String?,
+            ?include_inactive: bool,
             ?limit: Integer,
             ?request_options: Orb::request_opts
           ) -> Orb::Internal::Page[Orb::Models::Customers::Credits::TopUpListByExternalIDResponse]

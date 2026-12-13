@@ -57,19 +57,24 @@ module Orb
           # Some parameter documentations has been truncated, see
           # {Orb::Models::Customers::Credits::TopUpListParams} for more details.
           #
-          # This endpoint returns a list of a customer's active top-ups; a top-up that has
-          # been deactivated is not included. While a top-up is active, the customer's
-          # balance is increased by the top-up amount whenever it falls to the top-up's
-          # threshold.
+          # This endpoint returns a list of a customer's active top-ups. While a top-up is
+          # active, the customer's balance is increased by the top-up amount whenever it
+          # falls to the top-up's threshold.
+          #
+          # Top-ups that were deactivated or replaced by a newer top-up are only included
+          # when `include_inactive` is true. Results are ordered by creation time, newest
+          # first.
           #
           # The response also includes pagination_metadata, which lets the caller retrieve
           # the next page of results if they exist.
           #
-          # @overload list(customer_id, cursor: nil, limit: nil, request_options: {})
+          # @overload list(customer_id, cursor: nil, include_inactive: nil, limit: nil, request_options: {})
           #
           # @param customer_id [String]
           #
           # @param cursor [String, nil] Cursor for pagination. This can be populated by the `next_cursor` value returned
+          #
+          # @param include_inactive [Boolean] If true, also return top-ups that were deactivated or replaced by a newer top-up
           #
           # @param limit [Integer] The number of items to fetch. Defaults to 20.
           #
@@ -198,19 +203,24 @@ module Orb
           # Some parameter documentations has been truncated, see
           # {Orb::Models::Customers::Credits::TopUpListByExternalIDParams} for more details.
           #
-          # This endpoint returns a list of a customer's active top-ups; a top-up that has
-          # been deactivated is not included. While a top-up is active, the customer's
-          # balance is increased by the top-up amount whenever it falls to the top-up's
-          # threshold.
+          # This endpoint returns a list of a customer's active top-ups. While a top-up is
+          # active, the customer's balance is increased by the top-up amount whenever it
+          # falls to the top-up's threshold.
+          #
+          # Top-ups that were deactivated or replaced by a newer top-up are only included
+          # when `include_inactive` is true. Results are ordered by creation time, newest
+          # first.
           #
           # The response also includes pagination_metadata, which lets the caller retrieve
           # the next page of results if they exist.
           #
-          # @overload list_by_external_id(external_customer_id, cursor: nil, limit: nil, request_options: {})
+          # @overload list_by_external_id(external_customer_id, cursor: nil, include_inactive: nil, limit: nil, request_options: {})
           #
           # @param external_customer_id [String]
           #
           # @param cursor [String, nil] Cursor for pagination. This can be populated by the `next_cursor` value returned
+          #
+          # @param include_inactive [Boolean] If true, also return top-ups that were deactivated or replaced by a newer top-up
           #
           # @param limit [Integer] The number of items to fetch. Defaults to 20.
           #

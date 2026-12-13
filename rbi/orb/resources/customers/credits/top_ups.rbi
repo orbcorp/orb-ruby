@@ -58,10 +58,13 @@ module Orb
           )
           end
 
-          # This endpoint returns a list of a customer's active top-ups; a top-up that has
-          # been deactivated is not included. While a top-up is active, the customer's
-          # balance is increased by the top-up amount whenever it falls to the top-up's
-          # threshold.
+          # This endpoint returns a list of a customer's active top-ups. While a top-up is
+          # active, the customer's balance is increased by the top-up amount whenever it
+          # falls to the top-up's threshold.
+          #
+          # Top-ups that were deactivated or replaced by a newer top-up are only included
+          # when `include_inactive` is true. Results are ordered by creation time, newest
+          # first.
           #
           # The response also includes pagination_metadata, which lets the caller retrieve
           # the next page of results if they exist.
@@ -69,6 +72,7 @@ module Orb
             params(
               customer_id: String,
               cursor: T.nilable(String),
+              include_inactive: T::Boolean,
               limit: Integer,
               request_options: Orb::RequestOptions::OrHash
             ).returns(
@@ -82,6 +86,9 @@ module Orb
             # Cursor for pagination. This can be populated by the `next_cursor` value returned
             # from the initial request.
             cursor: nil,
+            # If true, also return top-ups that were deactivated or replaced by a newer
+            # top-up.
+            include_inactive: nil,
             # The number of items to fetch. Defaults to 20.
             limit: nil,
             request_options: {}
@@ -169,10 +176,13 @@ module Orb
           )
           end
 
-          # This endpoint returns a list of a customer's active top-ups; a top-up that has
-          # been deactivated is not included. While a top-up is active, the customer's
-          # balance is increased by the top-up amount whenever it falls to the top-up's
-          # threshold.
+          # This endpoint returns a list of a customer's active top-ups. While a top-up is
+          # active, the customer's balance is increased by the top-up amount whenever it
+          # falls to the top-up's threshold.
+          #
+          # Top-ups that were deactivated or replaced by a newer top-up are only included
+          # when `include_inactive` is true. Results are ordered by creation time, newest
+          # first.
           #
           # The response also includes pagination_metadata, which lets the caller retrieve
           # the next page of results if they exist.
@@ -180,6 +190,7 @@ module Orb
             params(
               external_customer_id: String,
               cursor: T.nilable(String),
+              include_inactive: T::Boolean,
               limit: Integer,
               request_options: Orb::RequestOptions::OrHash
             ).returns(
@@ -193,6 +204,9 @@ module Orb
             # Cursor for pagination. This can be populated by the `next_cursor` value returned
             # from the initial request.
             cursor: nil,
+            # If true, also return top-ups that were deactivated or replaced by a newer
+            # top-up.
+            include_inactive: nil,
             # The number of items to fetch. Defaults to 20.
             limit: nil,
             request_options: {}

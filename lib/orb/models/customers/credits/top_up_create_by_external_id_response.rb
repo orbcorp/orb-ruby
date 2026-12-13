@@ -11,11 +11,24 @@ module Orb
           #   @return [String]
           required :id, String
 
+          # @!attribute active
+          #   Whether the top-up is active. A top-up stops being active when it is deactivated
+          #   or replaced by a new top-up in the same currency.
+          #
+          #   @return [Boolean]
+          required :active, Orb::Internal::Type::Boolean
+
           # @!attribute amount
           #   The amount to increment when the threshold is reached.
           #
           #   @return [String]
           required :amount, String
+
+          # @!attribute created_at
+          #   The creation time of the top-up in Orb.
+          #
+          #   @return [Time]
+          required :created_at, Time
 
           # @!attribute currency
           #   The currency or custom pricing unit to use for this top-up. If this is a
@@ -58,14 +71,18 @@ module Orb
                    enum: -> { Orb::Models::Customers::Credits::TopUpCreateByExternalIDResponse::ExpiresAfterUnit },
                    nil?: true
 
-          # @!method initialize(id:, amount:, currency:, invoice_settings:, per_unit_cost_basis:, threshold:, expires_after: nil, expires_after_unit: nil)
+          # @!method initialize(id:, active:, amount:, created_at:, currency:, invoice_settings:, per_unit_cost_basis:, threshold:, expires_after: nil, expires_after_unit: nil)
           #   Some parameter documentations has been truncated, see
           #   {Orb::Models::Customers::Credits::TopUpCreateByExternalIDResponse} for more
           #   details.
           #
           #   @param id [String]
           #
+          #   @param active [Boolean] Whether the top-up is active. A top-up stops being active when it is deactivated
+          #
           #   @param amount [String] The amount to increment when the threshold is reached.
+          #
+          #   @param created_at [Time] The creation time of the top-up in Orb.
           #
           #   @param currency [String] The currency or custom pricing unit to use for this top-up. If this is a real-wo
           #

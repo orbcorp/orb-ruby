@@ -21,7 +21,9 @@ class Orb::Test::Resources::Customers::Credits::TopUpsTest < Orb::Test::Resource
     assert_pattern do
       response => {
         id: String,
+        active: Orb::Internal::Type::Boolean,
         amount: String,
+        created_at: Time,
         currency: String,
         invoice_settings: Orb::Customers::Credits::TopUpInvoiceSettings,
         per_unit_cost_basis: String,
@@ -49,7 +51,9 @@ class Orb::Test::Resources::Customers::Credits::TopUpsTest < Orb::Test::Resource
     assert_pattern do
       row => {
         id: String,
+        active: Orb::Internal::Type::Boolean,
         amount: String,
+        created_at: Time,
         currency: String,
         invoice_settings: Orb::Customers::Credits::TopUpInvoiceSettings,
         per_unit_cost_basis: String,
@@ -86,7 +90,9 @@ class Orb::Test::Resources::Customers::Credits::TopUpsTest < Orb::Test::Resource
     assert_pattern do
       response => {
         id: String,
+        active: Orb::Internal::Type::Boolean,
         amount: String,
+        created_at: Time,
         currency: String,
         invoice_settings: Orb::Customers::Credits::TopUpInvoiceSettings,
         per_unit_cost_basis: String,
@@ -126,7 +132,9 @@ class Orb::Test::Resources::Customers::Credits::TopUpsTest < Orb::Test::Resource
     assert_pattern do
       row => {
         id: String,
+        active: Orb::Internal::Type::Boolean,
         amount: String,
+        created_at: Time,
         currency: String,
         invoice_settings: Orb::Customers::Credits::TopUpInvoiceSettings,
         per_unit_cost_basis: String,

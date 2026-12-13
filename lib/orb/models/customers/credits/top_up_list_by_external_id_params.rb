@@ -21,19 +21,28 @@ module Orb
           #   @return [String, nil]
           optional :cursor, String, nil?: true
 
+          # @!attribute include_inactive
+          #   If true, also return top-ups that were deactivated or replaced by a newer
+          #   top-up.
+          #
+          #   @return [Boolean, nil]
+          optional :include_inactive, Orb::Internal::Type::Boolean
+
           # @!attribute limit
           #   The number of items to fetch. Defaults to 20.
           #
           #   @return [Integer, nil]
           optional :limit, Integer
 
-          # @!method initialize(external_customer_id:, cursor: nil, limit: nil, request_options: {})
+          # @!method initialize(external_customer_id:, cursor: nil, include_inactive: nil, limit: nil, request_options: {})
           #   Some parameter documentations has been truncated, see
           #   {Orb::Models::Customers::Credits::TopUpListByExternalIDParams} for more details.
           #
           #   @param external_customer_id [String]
           #
           #   @param cursor [String, nil] Cursor for pagination. This can be populated by the `next_cursor` value returned
+          #
+          #   @param include_inactive [Boolean] If true, also return top-ups that were deactivated or replaced by a newer top-up
           #
           #   @param limit [Integer] The number of items to fetch. Defaults to 20.
           #

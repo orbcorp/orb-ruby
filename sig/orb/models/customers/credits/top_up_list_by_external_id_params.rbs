@@ -3,7 +3,12 @@ module Orb
     module Customers
       module Credits
         type top_up_list_by_external_id_params =
-          { external_customer_id: String, cursor: String?, limit: Integer }
+          {
+            external_customer_id: String,
+            cursor: String?,
+            include_inactive: bool,
+            limit: Integer
+          }
           & Orb::Internal::Type::request_parameters
 
         class TopUpListByExternalIDParams < Orb::Internal::Type::BaseModel
@@ -14,6 +19,10 @@ module Orb
 
           attr_accessor cursor: String?
 
+          attr_reader include_inactive: bool?
+
+          def include_inactive=: (bool) -> bool
+
           attr_reader limit: Integer?
 
           def limit=: (Integer) -> Integer
@@ -21,6 +30,7 @@ module Orb
           def initialize: (
             external_customer_id: String,
             ?cursor: String?,
+            ?include_inactive: bool,
             ?limit: Integer,
             ?request_options: Orb::request_opts
           ) -> void
@@ -28,6 +38,7 @@ module Orb
           def to_hash: -> {
             external_customer_id: String,
             cursor: String?,
+            include_inactive: bool,
             limit: Integer,
             request_options: Orb::RequestOptions
           }
