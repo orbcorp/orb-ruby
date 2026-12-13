@@ -20,8 +20,10 @@ module Orb
       sig { returns(T::Boolean) }
       attr_accessor :enabled
 
-      # The webhook event types sent to this endpoint. If null, all event types are
-      # sent.
+      # The webhook event types sent to this endpoint. An endpoint created without a
+      # list is subscribed to every event type available to the account when it's
+      # created. Event types Orb adds later aren't sent to it until you add them with
+      # the update endpoint.
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :enabled_event_types
 
@@ -63,8 +65,10 @@ module Orb
         created_at:,
         # Whether Orb sends webhook events to this endpoint.
         enabled:,
-        # The webhook event types sent to this endpoint. If null, all event types are
-        # sent.
+        # The webhook event types sent to this endpoint. An endpoint created without a
+        # list is subscribed to every event type available to the account when it's
+        # created. Event types Orb adds later aren't sent to it until you add them with
+        # the update endpoint.
         enabled_event_types:,
         # The payload style of the webhook events sent to this endpoint. `standard`
         # payloads include each object's own fields and references to related objects,

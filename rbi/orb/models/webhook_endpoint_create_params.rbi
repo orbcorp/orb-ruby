@@ -15,8 +15,8 @@ module Orb
       sig { returns(String) }
       attr_accessor :url
 
-      # The webhook event types to send to this endpoint. If omitted or null, all event
-      # types are sent.
+      # The webhook event types to send to this endpoint. If omitted or null, every
+      # event type currently available to the account is sent.
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :enabled_event_types
 
@@ -41,8 +41,8 @@ module Orb
       def self.new(
         # The HTTPS URL that Orb sends webhook events to.
         url:,
-        # The webhook event types to send to this endpoint. If omitted or null, all event
-        # types are sent.
+        # The webhook event types to send to this endpoint. If omitted or null, every
+        # event type currently available to the account is sent.
         enabled_event_types: nil,
         # The payload style of the webhook events sent to this endpoint. If omitted or
         # null, the account's default style is used.

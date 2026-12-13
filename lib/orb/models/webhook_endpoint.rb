@@ -23,8 +23,10 @@ module Orb
       required :enabled, Orb::Internal::Type::Boolean
 
       # @!attribute enabled_event_types
-      #   The webhook event types sent to this endpoint. If null, all event types are
-      #   sent.
+      #   The webhook event types sent to this endpoint. An endpoint created without a
+      #   list is subscribed to every event type available to the account when it's
+      #   created. Event types Orb adds later aren't sent to it until you add them with
+      #   the update endpoint.
       #
       #   @return [Array<String>, nil]
       required :enabled_event_types, Orb::Internal::Type::ArrayOf[String], nil?: true
@@ -57,7 +59,7 @@ module Orb
       #
       #   @param enabled [Boolean] Whether Orb sends webhook events to this endpoint.
       #
-      #   @param enabled_event_types [Array<String>, nil] The webhook event types sent to this endpoint. If null, all event types are sent
+      #   @param enabled_event_types [Array<String>, nil] The webhook event types sent to this endpoint. An endpoint created without a lis
       #
       #   @param payload_style [Symbol, Orb::Models::WebhookEndpoint::PayloadStyle] The payload style of the webhook events sent to this endpoint. `standard` payloa
       #

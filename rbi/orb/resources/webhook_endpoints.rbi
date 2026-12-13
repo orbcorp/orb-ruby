@@ -8,6 +8,10 @@ module Orb
       # This endpoint creates a webhook endpoint and returns the secret used to sign its
       # webhook events. The secret isn't returned by any other endpoint. An account can
       # have at most 20 webhook endpoints by default.
+      #
+      # If `enabled_event_types` is omitted or null, the endpoint is subscribed to every
+      # event type available to the account when it's created. Event types Orb adds
+      # later aren't sent to it until you add them with the update endpoint.
       sig do
         params(
           url: String,
@@ -20,8 +24,8 @@ module Orb
       def create(
         # The HTTPS URL that Orb sends webhook events to.
         url:,
-        # The webhook event types to send to this endpoint. If omitted or null, all event
-        # types are sent.
+        # The webhook event types to send to this endpoint. If omitted or null, every
+        # event type currently available to the account is sent.
         enabled_event_types: nil,
         # The payload style of the webhook events sent to this endpoint. If omitted or
         # null, the account's default style is used.
@@ -53,8 +57,8 @@ module Orb
       end
       def update(
         webhook_endpoint_id,
-        # The webhook event types to send to this endpoint. Null sends all event types;
-        # omit to leave them unchanged.
+        # The webhook event types to send to this endpoint. Null sends every event type
+        # currently available to the account; omit to leave them unchanged.
         enabled_event_types: nil,
         # The payload style of the webhook events sent to this endpoint. Applies to events
         # created after the change; omit to leave it unchanged.

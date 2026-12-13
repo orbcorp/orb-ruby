@@ -106,9 +106,15 @@ module Orb
       variant -> { Orb::InvoiceIssueFailedWebhookEvent }
 
       # Issued when an invoice transitions to the "issued" state.
+      #
+      # By default, Orb doesn't send this event for an invoice with no line items, such as an invoice whose only usage
+      # prices had no usage in the period.
       variant -> { Orb::InvoiceIssuedWebhookEvent }
 
       # A lightweight variant of invoice.issued for accounts configured to receive a summarized invoice payload.
+      #
+      # By default, Orb doesn't send this event for an invoice with no line items, such as an invoice whose only usage
+      # prices had no usage in the period.
       variant -> { Orb::InvoiceIssuedSummaryWebhookEvent }
 
       # Issued when an invoice is manually marked as paid.

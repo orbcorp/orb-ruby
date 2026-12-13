@@ -12,11 +12,15 @@ module Orb
       # webhook events. The secret isn't returned by any other endpoint. An account can
       # have at most 20 webhook endpoints by default.
       #
+      # If `enabled_event_types` is omitted or null, the endpoint is subscribed to every
+      # event type available to the account when it's created. Event types Orb adds
+      # later aren't sent to it until you add them with the update endpoint.
+      #
       # @overload create(url:, enabled_event_types: nil, payload_style: nil, request_options: {})
       #
       # @param url [String] The HTTPS URL that Orb sends webhook events to.
       #
-      # @param enabled_event_types [Array<String>, nil] The webhook event types to send to this endpoint. If omitted or null, all event
+      # @param enabled_event_types [Array<String>, nil] The webhook event types to send to this endpoint. If omitted or null, every even
       #
       # @param payload_style [Symbol, Orb::Models::WebhookEndpointCreateParams::PayloadStyle, nil] The payload style of the webhook events sent to this endpoint. If omitted or nul
       #
@@ -64,7 +68,7 @@ module Orb
       #
       # @param webhook_endpoint_id [String]
       #
-      # @param enabled_event_types [Array<String>, nil] The webhook event types to send to this endpoint. Null sends all event types; om
+      # @param enabled_event_types [Array<String>, nil] The webhook event types to send to this endpoint. Null sends every event type cu
       #
       # @param payload_style [Symbol, Orb::Models::WebhookEndpointUpdateParams::PayloadStyle, nil] The payload style of the webhook events sent to this endpoint. Applies to events
       #

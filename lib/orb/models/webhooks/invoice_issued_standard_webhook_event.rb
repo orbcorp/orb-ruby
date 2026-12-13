@@ -47,6 +47,9 @@ module Orb
         #
         #   Issued when an invoice transitions to the "issued" state.
         #
+        #   By default, Orb doesn't send this event for an invoice with no line items, such
+        #   as an invoice whose only usage prices had no usage in the period.
+        #
         #   @param id [String] The ID of this webhook event.
         #
         #   @param created_at [Time] The time at which this event was created, to the second.

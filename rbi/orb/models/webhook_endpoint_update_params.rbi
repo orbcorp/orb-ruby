@@ -14,8 +14,8 @@ module Orb
       sig { returns(String) }
       attr_accessor :webhook_endpoint_id
 
-      # The webhook event types to send to this endpoint. Null sends all event types;
-      # omit to leave them unchanged.
+      # The webhook event types to send to this endpoint. Null sends every event type
+      # currently available to the account; omit to leave them unchanged.
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :enabled_event_types
 
@@ -44,8 +44,8 @@ module Orb
       end
       def self.new(
         webhook_endpoint_id:,
-        # The webhook event types to send to this endpoint. Null sends all event types;
-        # omit to leave them unchanged.
+        # The webhook event types to send to this endpoint. Null sends every event type
+        # currently available to the account; omit to leave them unchanged.
         enabled_event_types: nil,
         # The payload style of the webhook events sent to this endpoint. Applies to events
         # created after the change; omit to leave it unchanged.

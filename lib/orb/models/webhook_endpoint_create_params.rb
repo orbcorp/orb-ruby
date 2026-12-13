@@ -14,8 +14,8 @@ module Orb
       required :url, String
 
       # @!attribute enabled_event_types
-      #   The webhook event types to send to this endpoint. If omitted or null, all event
-      #   types are sent.
+      #   The webhook event types to send to this endpoint. If omitted or null, every
+      #   event type currently available to the account is sent.
       #
       #   @return [Array<String>, nil]
       optional :enabled_event_types, Orb::Internal::Type::ArrayOf[String], nil?: true
@@ -33,7 +33,7 @@ module Orb
       #
       #   @param url [String] The HTTPS URL that Orb sends webhook events to.
       #
-      #   @param enabled_event_types [Array<String>, nil] The webhook event types to send to this endpoint. If omitted or null, all event
+      #   @param enabled_event_types [Array<String>, nil] The webhook event types to send to this endpoint. If omitted or null, every even
       #
       #   @param payload_style [Symbol, Orb::Models::WebhookEndpointCreateParams::PayloadStyle, nil] The payload style of the webhook events sent to this endpoint. If omitted or nul
       #
