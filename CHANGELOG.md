@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.69.0](https://github.com/orbcorp/orb-ruby/compare/v1.68.0...v1.69.0) (2026-12-13)
+
+
+### Features
+
+* **api:** add endpoints to reset customer portal and hosted invoice URLs ([1795584](https://github.com/orbcorp/orb-ruby/commit/179558443dad14e3b21903beb0e7b2828cb452c3))
+
 ## [1.68.0](https://github.com/orbcorp/orb-ruby/compare/v1.67.0...v1.68.0) (2026-12-11)
 
 
