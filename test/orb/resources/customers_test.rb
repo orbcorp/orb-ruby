@@ -259,6 +259,88 @@ class Orb::Test::Resources::CustomersTest < Orb::Test::ResourceTest
     end
   end
 
+  def test_reset_portal_url
+    response = @orb.customers.reset_portal_url("customer_id")
+
+    assert_pattern do
+      response => Orb::Customer
+    end
+
+    assert_pattern do
+      response => {
+        id: String,
+        additional_emails: ^(Orb::Internal::Type::ArrayOf[String]),
+        auto_collection: Orb::Internal::Type::Boolean,
+        auto_issuance: Orb::Internal::Type::Boolean | nil,
+        balance: String,
+        billing_address: Orb::Address | nil,
+        created_at: Time,
+        currency: String | nil,
+        email: String,
+        email_delivery: Orb::Internal::Type::Boolean,
+        exempt_from_automated_tax: Orb::Internal::Type::Boolean | nil,
+        external_customer_id: String | nil,
+        hierarchy: Orb::Customer::Hierarchy,
+        metadata: ^(Orb::Internal::Type::HashOf[String]),
+        name: String,
+        payment_provider: Orb::Customer::PaymentProvider | nil,
+        payment_provider_id: String | nil,
+        portal_url: String | nil,
+        shipping_address: Orb::Address | nil,
+        tax_id: Orb::CustomerTaxID | nil,
+        tax_ids: ^(Orb::Internal::Type::ArrayOf[Orb::CustomerTaxID]),
+        timezone: String,
+        accounting_sync_configuration: Orb::Customer::AccountingSyncConfiguration | nil,
+        automatic_tax_enabled: Orb::Internal::Type::Boolean | nil,
+        billing_entity_id: String | nil,
+        default_payment_method: Orb::Customer::DefaultPaymentMethod | nil,
+        payment_configuration: Orb::Customer::PaymentConfiguration | nil,
+        reporting_configuration: Orb::Customer::ReportingConfiguration | nil
+      }
+    end
+  end
+
+  def test_reset_portal_url_by_external_id
+    response = @orb.customers.reset_portal_url_by_external_id("external_customer_id")
+
+    assert_pattern do
+      response => Orb::Customer
+    end
+
+    assert_pattern do
+      response => {
+        id: String,
+        additional_emails: ^(Orb::Internal::Type::ArrayOf[String]),
+        auto_collection: Orb::Internal::Type::Boolean,
+        auto_issuance: Orb::Internal::Type::Boolean | nil,
+        balance: String,
+        billing_address: Orb::Address | nil,
+        created_at: Time,
+        currency: String | nil,
+        email: String,
+        email_delivery: Orb::Internal::Type::Boolean,
+        exempt_from_automated_tax: Orb::Internal::Type::Boolean | nil,
+        external_customer_id: String | nil,
+        hierarchy: Orb::Customer::Hierarchy,
+        metadata: ^(Orb::Internal::Type::HashOf[String]),
+        name: String,
+        payment_provider: Orb::Customer::PaymentProvider | nil,
+        payment_provider_id: String | nil,
+        portal_url: String | nil,
+        shipping_address: Orb::Address | nil,
+        tax_id: Orb::CustomerTaxID | nil,
+        tax_ids: ^(Orb::Internal::Type::ArrayOf[Orb::CustomerTaxID]),
+        timezone: String,
+        accounting_sync_configuration: Orb::Customer::AccountingSyncConfiguration | nil,
+        automatic_tax_enabled: Orb::Internal::Type::Boolean | nil,
+        billing_entity_id: String | nil,
+        default_payment_method: Orb::Customer::DefaultPaymentMethod | nil,
+        payment_configuration: Orb::Customer::PaymentConfiguration | nil,
+        reporting_configuration: Orb::Customer::ReportingConfiguration | nil
+      }
+    end
+  end
+
   def test_sync_payment_methods_from_gateway
     response = @orb.customers.sync_payment_methods_from_gateway("customer_id")
 

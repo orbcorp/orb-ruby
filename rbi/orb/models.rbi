@@ -170,6 +170,11 @@ module Orb
 
   CustomerMinified = Orb::Models::CustomerMinified
 
+  CustomerResetPortalURLByExternalIDParams =
+    Orb::Models::CustomerResetPortalURLByExternalIDParams
+
+  CustomerResetPortalURLParams = Orb::Models::CustomerResetPortalURLParams
+
   Customers = Orb::Models::Customers
 
   CustomerSyncPaymentMethodsFromGatewayByExternalCustomerIDParams =
@@ -328,6 +333,9 @@ module Orb
 
   InvoiceRegenerateReceiptPdfParams =
     Orb::Models::InvoiceRegenerateReceiptPdfParams
+
+  InvoiceResetHostedInvoiceURLParams =
+    Orb::Models::InvoiceResetHostedInvoiceURLParams
 
   InvoiceStatusFilter = Orb::Models::InvoiceStatusFilter
 

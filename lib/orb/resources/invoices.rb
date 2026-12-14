@@ -583,6 +583,26 @@ module Orb
         )
       end
 
+      # Resets the invoice's `hosted_invoice_url`. The existing URL stops working
+      # immediately and the returned invoice has a new `hosted_invoice_url`.
+      #
+      # @overload reset_hosted_invoice_url(invoice_id, request_options: {})
+      #
+      # @param invoice_id [String]
+      # @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Orb::Models::Invoice]
+      #
+      # @see Orb::Models::InvoiceResetHostedInvoiceURLParams
+      def reset_hosted_invoice_url(invoice_id, params = {})
+        @client.request(
+          method: :post,
+          path: ["invoices/%1$s/reset_hosted_invoice_url", invoice_id],
+          model: Orb::Invoice,
+          options: params[:request_options]
+        )
+      end
+
       # This endpoint allows an invoice's status to be set to the `void` status. This
       # can only be done to invoices that are in the `issued` status.
       #

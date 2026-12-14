@@ -132,6 +132,11 @@ module Orb
         ?request_options: Orb::request_opts
       ) -> Orb::Invoice
 
+      def reset_hosted_invoice_url: (
+        String invoice_id,
+        ?request_options: Orb::request_opts
+      ) -> Orb::Invoice
+
       def `void`: (
         String invoice_id,
         ?request_options: Orb::request_opts

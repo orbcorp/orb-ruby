@@ -761,6 +761,35 @@ module Orb
       def fetch_by_external_id(external_customer_id, request_options: {})
       end
 
+      # Resets the customer's permanent portal URL. The existing `portal_url` stops
+      # working immediately and the returned customer has a new `portal_url`.
+      # Short-lived URLs created with
+      # [Create portal session](create-customer-portal-session) are not affected.
+      sig do
+        params(
+          customer_id: String,
+          request_options: Orb::RequestOptions::OrHash
+        ).returns(Orb::Customer)
+      end
+      def reset_portal_url(customer_id, request_options: {})
+      end
+
+      # Resets the customer's permanent portal URL. The existing `portal_url` stops
+      # working immediately and the returned customer has a new `portal_url`.
+      # Short-lived URLs created with
+      # [Create portal session](create-customer-portal-session) are not affected.
+      sig do
+        params(
+          external_customer_id: String,
+          request_options: Orb::RequestOptions::OrHash
+        ).returns(Orb::Customer)
+      end
+      def reset_portal_url_by_external_id(
+        external_customer_id,
+        request_options: {}
+      )
+      end
+
       # Sync Orb's payment methods for the customer with their gateway.
       #
       # This method can be called before taking an action that may cause the customer to

@@ -1,0 +1,20 @@
+# frozen_string_literal: true
+
+module Orb
+  module Models
+    # @see Orb::Resources::Customers#reset_portal_url_by_external_id
+    class CustomerResetPortalURLByExternalIDParams < Orb::Internal::Type::BaseModel
+      extend Orb::Internal::Type::RequestParameters::Converter
+      include Orb::Internal::Type::RequestParameters
+
+      # @!attribute external_customer_id
+      #
+      #   @return [String]
+      required :external_customer_id, String
+
+      # @!method initialize(external_customer_id:, request_options: {})
+      #   @param external_customer_id [String]
+      #   @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}]
+    end
+  end
+end

@@ -533,6 +533,17 @@ module Orb
       def regenerate_receipt_pdf(invoice_id, request_options: {})
       end
 
+      # Resets the invoice's `hosted_invoice_url`. The existing URL stops working
+      # immediately and the returned invoice has a new `hosted_invoice_url`.
+      sig do
+        params(
+          invoice_id: String,
+          request_options: Orb::RequestOptions::OrHash
+        ).returns(Orb::Invoice)
+      end
+      def reset_hosted_invoice_url(invoice_id, request_options: {})
+      end
+
       # This endpoint allows an invoice's status to be set to the `void` status. This
       # can only be done to invoices that are in the `issued` status.
       #

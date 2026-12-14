@@ -101,6 +101,16 @@ module Orb
         ?request_options: Orb::request_opts
       ) -> Orb::Customer
 
+      def reset_portal_url: (
+        String customer_id,
+        ?request_options: Orb::request_opts
+      ) -> Orb::Customer
+
+      def reset_portal_url_by_external_id: (
+        String external_customer_id,
+        ?request_options: Orb::request_opts
+      ) -> Orb::Customer
+
       def sync_payment_methods_from_gateway: (
         String customer_id,
         ?request_options: Orb::request_opts

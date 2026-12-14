@@ -431,6 +431,50 @@ module Orb
         )
       end
 
+      # Resets the customer's permanent portal URL. The existing `portal_url` stops
+      # working immediately and the returned customer has a new `portal_url`.
+      # Short-lived URLs created with
+      # [Create portal session](create-customer-portal-session) are not affected.
+      #
+      # @overload reset_portal_url(customer_id, request_options: {})
+      #
+      # @param customer_id [String]
+      # @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Orb::Models::Customer]
+      #
+      # @see Orb::Models::CustomerResetPortalURLParams
+      def reset_portal_url(customer_id, params = {})
+        @client.request(
+          method: :post,
+          path: ["customers/%1$s/reset_portal_url", customer_id],
+          model: Orb::Customer,
+          options: params[:request_options]
+        )
+      end
+
+      # Resets the customer's permanent portal URL. The existing `portal_url` stops
+      # working immediately and the returned customer has a new `portal_url`.
+      # Short-lived URLs created with
+      # [Create portal session](create-customer-portal-session) are not affected.
+      #
+      # @overload reset_portal_url_by_external_id(external_customer_id, request_options: {})
+      #
+      # @param external_customer_id [String]
+      # @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Orb::Models::Customer]
+      #
+      # @see Orb::Models::CustomerResetPortalURLByExternalIDParams
+      def reset_portal_url_by_external_id(external_customer_id, params = {})
+        @client.request(
+          method: :post,
+          path: ["customers/external_customer_id/%1$s/reset_portal_url", external_customer_id],
+          model: Orb::Customer,
+          options: params[:request_options]
+        )
+      end
+
       # Sync Orb's payment methods for the customer with their gateway.
       #
       # This method can be called before taking an action that may cause the customer to
