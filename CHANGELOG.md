@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.70.0](https://github.com/orbcorp/orb-ruby/compare/v1.69.0...v1.70.0) (2026-12-14)
+
+
+### Features
+
+* **api:** Add Orb-Cache-Control header to customer credit balance alert creation ([3d0d683](https://github.com/orbcorp/orb-ruby/commit/3d0d6835360fc8dd44d86b40b5f1680cb0a66aae))
+* **api:** api update ([3d0d683](https://github.com/orbcorp/orb-ruby/commit/3d0d6835360fc8dd44d86b40b5f1680cb0a66aae))
+* **api:** api update ([82b3f6f](https://github.com/orbcorp/orb-ruby/commit/82b3f6f07eb0c417b6a3033bb6d0ef4a2cac736c))
+
 ## [1.69.0](https://github.com/orbcorp/orb-ruby/compare/v1.68.0...v1.69.0) (2026-12-13)
 
 
