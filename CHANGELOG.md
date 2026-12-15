@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.70.1](https://github.com/orbcorp/orb-ruby/compare/v1.70.0...v1.70.1) (2026-12-15)
+
+
+### Chores
+
+* **stlc:** seal custom-code tracking files ([#3087](https://github.com/orbcorp/orb-ruby/issues/3087)) ([f8430ac](https://github.com/orbcorp/orb-ruby/commit/f8430ac6f7ec01ea24eae927a7dc3a4da20cf78e))
+
 ## [1.70.0](https://github.com/orbcorp/orb-ruby/compare/v1.69.0...v1.70.0) (2026-12-14)
 
 
