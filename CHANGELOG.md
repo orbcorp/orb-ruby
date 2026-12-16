@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.71.0](https://github.com/orbcorp/orb-ruby/compare/v1.70.1...v1.71.0) (2026-12-16)
+
+
+### Features
+
+* **api:** Reword SCIM prerequisites and add a limitations section ([#3106](https://github.com/orbcorp/orb-ruby/issues/3106)) ([1d53f5f](https://github.com/orbcorp/orb-ruby/commit/1d53f5f28c8d6970519ced6ff809a45e3217f3a6))
+
+
+### Bug Fixes
+
+* **api:** Clarify customer deletion blocked by issued invoices in live mode only ([2ec098a](https://github.com/orbcorp/orb-ruby/commit/2ec098aecfdcc8ae87688aa0790b27a9a19c8952))
+
 ## [1.70.1](https://github.com/orbcorp/orb-ruby/compare/v1.70.0...v1.70.1) (2026-12-15)
 
 
