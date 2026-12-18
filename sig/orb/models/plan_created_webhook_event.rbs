@@ -1,0 +1,98 @@
+module Orb
+  module Models
+    type plan_created_webhook_event =
+      {
+        id: String,
+        created_at: Time,
+        payload_style: Orb::Models::PlanCreatedWebhookEvent::payload_style,
+        plan: Orb::PlanCreatedWebhookEvent::Plan,
+        properties: top,
+        type: Orb::Models::PlanCreatedWebhookEvent::type_
+      }
+
+    class PlanCreatedWebhookEvent < Orb::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor created_at: Time
+
+      attr_accessor payload_style: Orb::Models::PlanCreatedWebhookEvent::payload_style
+
+      attr_accessor plan: Orb::PlanCreatedWebhookEvent::Plan
+
+      attr_accessor properties: top
+
+      attr_accessor type: Orb::Models::PlanCreatedWebhookEvent::type_
+
+      def initialize: (
+        id: String,
+        created_at: Time,
+        payload_style: Orb::Models::PlanCreatedWebhookEvent::payload_style,
+        plan: Orb::PlanCreatedWebhookEvent::Plan,
+        properties: top,
+        type: Orb::Models::PlanCreatedWebhookEvent::type_
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        created_at: Time,
+        payload_style: Orb::Models::PlanCreatedWebhookEvent::payload_style,
+        plan: Orb::PlanCreatedWebhookEvent::Plan,
+        properties: top,
+        type: Orb::Models::PlanCreatedWebhookEvent::type_
+      }
+
+      type payload_style = :expanded | :standard
+
+      module PayloadStyle
+        extend Orb::Internal::Type::Enum
+
+        EXPANDED: :expanded
+        STANDARD: :standard
+
+        def self?.values: -> ::Array[Orb::Models::PlanCreatedWebhookEvent::payload_style]
+      end
+
+      type plan =
+        {
+          id: String?,
+          external_plan_id: String?,
+          name: String?,
+          billing_entity_id: String?
+        }
+
+      class Plan < Orb::Internal::Type::BaseModel
+        attr_accessor id: String?
+
+        attr_accessor external_plan_id: String?
+
+        attr_accessor name: String?
+
+        attr_accessor billing_entity_id: String?
+
+        def initialize: (
+          id: String?,
+          external_plan_id: String?,
+          name: String?,
+          ?billing_entity_id: String?
+        ) -> void
+
+        def to_hash: -> {
+          id: String?,
+          external_plan_id: String?,
+          name: String?,
+          billing_entity_id: String?
+        }
+      end
+
+      type type_ = :"plan.created"
+
+      module Type
+        extend Orb::Internal::Type::Enum
+
+        PLAN_CREATED: :"plan.created"
+
+        def self?.values: -> ::Array[Orb::Models::PlanCreatedWebhookEvent::type_]
+      end
+    end
+  end
+end
