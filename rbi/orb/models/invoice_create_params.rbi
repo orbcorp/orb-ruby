@@ -90,6 +90,11 @@ module Orb
       sig { returns(T.nilable(Integer)) }
       attr_accessor :net_terms
 
+      # The date tax is calculated as of, when it should differ from the invoice date.
+      # Only for customers whose tax provider accepts a tax date.
+      sig { returns(T.nilable(Date)) }
+      attr_accessor :tax_date
+
       # When true, auto-issues the invoice on the invoice date. If the invoice date is
       # today's date or earlier, the invoice will be issued upon creation. When false,
       # the resulting invoice will require manual review to issue. Defaults to false.
@@ -123,6 +128,7 @@ module Orb
           memo: T.nilable(String),
           metadata: T.nilable(T::Hash[Symbol, T.nilable(String)]),
           net_terms: T.nilable(Integer),
+          tax_date: T.nilable(Date),
           will_auto_issue: T::Boolean,
           request_options: Orb::RequestOptions::OrHash
         ).returns(T.attached_class)
@@ -171,6 +177,9 @@ module Orb
         # '0' here represents that the invoice is due on issue. Do not set this field if
         # you want to set a custom due date.
         net_terms: nil,
+        # The date tax is calculated as of, when it should differ from the invoice date.
+        # Only for customers whose tax provider accepts a tax date.
+        tax_date: nil,
         # When true, auto-issues the invoice on the invoice date. If the invoice date is
         # today's date or earlier, the invoice will be issued upon creation. When false,
         # the resulting invoice will require manual review to issue. Defaults to false.
@@ -204,6 +213,7 @@ module Orb
             memo: T.nilable(String),
             metadata: T.nilable(T::Hash[Symbol, T.nilable(String)]),
             net_terms: T.nilable(Integer),
+            tax_date: T.nilable(Date),
             will_auto_issue: T::Boolean,
             request_options: Orb::RequestOptions
           }

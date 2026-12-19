@@ -468,7 +468,14 @@ module Orb
           #   @return [Boolean]
           required :will_auto_issue, Orb::Internal::Type::Boolean
 
-          # @!method initialize(id:, amount_due:, auto_collection:, billing_address:, billing_entity_id:, created_at:, credit_notes:, currency:, customer:, customer_balance_transactions:, customer_tax_id:, customer_tax_ids:, due_date:, eligible_to_issue_at:, hosted_invoice_url:, invoice_date:, invoice_number:, invoice_pdf:, invoice_source:, issue_failed_at:, issued_at:, memo:, metadata:, paid_at:, payment_attempts:, payment_failed_at:, payment_received_at:, payment_started_at:, scheduled_issue_at:, service_period_end:, service_period_start:, shipping_address:, status:, subscription:, sync_failed_at:, total:, voided_at:, will_auto_issue:)
+          # @!attribute tax_date
+          #   The date tax is calculated as of, when it differs from the invoice date. `null`
+          #   means the invoice date.
+          #
+          #   @return [Date, nil]
+          optional :tax_date, Date, nil?: true
+
+          # @!method initialize(id:, amount_due:, auto_collection:, billing_address:, billing_entity_id:, created_at:, credit_notes:, currency:, customer:, customer_balance_transactions:, customer_tax_id:, customer_tax_ids:, due_date:, eligible_to_issue_at:, hosted_invoice_url:, invoice_date:, invoice_number:, invoice_pdf:, invoice_source:, issue_failed_at:, issued_at:, memo:, metadata:, paid_at:, payment_attempts:, payment_failed_at:, payment_received_at:, payment_started_at:, scheduled_issue_at:, service_period_end:, service_period_start:, shipping_address:, status:, subscription:, sync_failed_at:, total:, voided_at:, will_auto_issue:, tax_date: nil)
           #   Some parameter documentations has been truncated, see
           #   {Orb::Models::Webhooks::InvoiceDunningScheduleResetStandardWebhookEvent::Invoice}
           #   for more details.
@@ -551,6 +558,8 @@ module Orb
           #   @param voided_at [Time, nil] If the invoice has a status of `void`, this gives a timestamp when the invoice w
           #
           #   @param will_auto_issue [Boolean] This is true if the invoice will be automatically issued in the future, and fals
+          #
+          #   @param tax_date [Date, nil] The date tax is calculated as of, when it differs from the invoice date. `null`
 
           # @see Orb::Models::Webhooks::InvoiceDunningScheduleResetStandardWebhookEvent::Invoice#auto_collection
           class AutoCollection < Orb::Internal::Type::BaseModel

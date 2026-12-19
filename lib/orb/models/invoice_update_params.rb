@@ -52,7 +52,15 @@ module Orb
       #   @return [Integer, nil]
       optional :net_terms, Integer, nil?: true
 
-      # @!method initialize(invoice_id:, auto_collection: nil, due_date: nil, invoice_date: nil, metadata: nil, net_terms: nil, request_options: {})
+      # @!attribute tax_date
+      #   The date tax is calculated as of, when it should differ from the invoice date.
+      #   `null` clears it. Can only be modified on draft invoices whose tax provider
+      #   accepts a tax date.
+      #
+      #   @return [Date, nil]
+      optional :tax_date, Date, nil?: true
+
+      # @!method initialize(invoice_id:, auto_collection: nil, due_date: nil, invoice_date: nil, metadata: nil, net_terms: nil, tax_date: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Orb::Models::InvoiceUpdateParams} for more details.
       #
@@ -67,6 +75,8 @@ module Orb
       #   @param metadata [Hash{Symbol=>String, nil}, nil] User-specified key/value pairs for the resource. Individual keys can be removed
       #
       #   @param net_terms [Integer, nil] The number of days until the invoice is due, counting the start date as day 1, s
+      #
+      #   @param tax_date [Date, nil] The date tax is calculated as of, when it should differ from the invoice date. `
       #
       #   @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}]
 

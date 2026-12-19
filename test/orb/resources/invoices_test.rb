@@ -73,7 +73,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -133,7 +134,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -200,7 +202,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -268,7 +271,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -388,7 +392,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -439,7 +444,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -497,7 +503,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -557,7 +564,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -617,7 +625,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -677,7 +686,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -737,7 +747,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -797,7 +808,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end
@@ -857,7 +869,8 @@ class Orb::Test::Resources::InvoicesTest < Orb::Test::ResourceTest
         sync_failed_at: Time | nil,
         total: String,
         voided_at: Time | nil,
-        will_auto_issue: Orb::Internal::Type::Boolean
+        will_auto_issue: Orb::Internal::Type::Boolean,
+        tax_date: Date | nil
       }
     end
   end

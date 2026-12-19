@@ -7,7 +7,8 @@ module Orb
         due_date: Orb::Models::InvoiceUpdateParams::due_date?,
         invoice_date: Orb::Models::InvoiceUpdateParams::invoice_date?,
         metadata: ::Hash[Symbol, String?]?,
-        net_terms: Integer?
+        net_terms: Integer?,
+        tax_date: Date?
       }
       & Orb::Internal::Type::request_parameters
 
@@ -27,6 +28,8 @@ module Orb
 
       attr_accessor net_terms: Integer?
 
+      attr_accessor tax_date: Date?
+
       def initialize: (
         invoice_id: String,
         ?auto_collection: bool?,
@@ -34,6 +37,7 @@ module Orb
         ?invoice_date: Orb::Models::InvoiceUpdateParams::invoice_date?,
         ?metadata: ::Hash[Symbol, String?]?,
         ?net_terms: Integer?,
+        ?tax_date: Date?,
         ?request_options: Orb::request_opts
       ) -> void
 
@@ -44,6 +48,7 @@ module Orb
         invoice_date: Orb::Models::InvoiceUpdateParams::invoice_date?,
         metadata: ::Hash[Symbol, String?]?,
         net_terms: Integer?,
+        tax_date: Date?,
         request_options: Orb::RequestOptions
       }
 

@@ -77,9 +77,11 @@ module Orb
       optional :external_customer_id, String, nil?: true
 
       # @!attribute include_zero_quantity_line_items
-      #   Whether to return line items with a quantity of zero. When omitted, Orb returns
-      #   every line item. A line item that is grouped as part of a line item minimum is
-      #   always returned; an invoice-level minimum does not exempt it.
+      #   Whether to return line items with a quantity of zero. When omitted, Orb follows
+      #   the account's invoice setting for hiding zero-quantity line items, and returns
+      #   every line item if that setting is off. A line item that is grouped as part of a
+      #   line item minimum is always returned; an invoice-level minimum does not exempt
+      #   it.
       #
       #   @return [Boolean, nil]
       optional :include_zero_quantity_line_items, Orb::Internal::Type::Boolean, nil?: true
@@ -153,7 +155,7 @@ module Orb
       #
       #   @param external_customer_id [String, nil]
       #
-      #   @param include_zero_quantity_line_items [Boolean, nil] Whether to return line items with a quantity of zero. When omitted, Orb returns
+      #   @param include_zero_quantity_line_items [Boolean, nil] Whether to return line items with a quantity of zero. When omitted, Orb follows
       #
       #   @param invoice_date_gt [Time, nil]
       #

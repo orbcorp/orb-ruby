@@ -514,6 +514,11 @@ module Orb
           sig { returns(T::Boolean) }
           attr_accessor :will_auto_issue
 
+          # The date tax is calculated as of, when it differs from the invoice date. `null`
+          # means the invoice date.
+          sig { returns(T.nilable(Date)) }
+          attr_accessor :tax_date
+
           # An invoice without its line items, subtotal, discounts, minimums or maximums.
           # Fetch the invoice for those.
           sig do
@@ -567,7 +572,8 @@ module Orb
               sync_failed_at: T.nilable(Time),
               total: String,
               voided_at: T.nilable(Time),
-              will_auto_issue: T::Boolean
+              will_auto_issue: T::Boolean,
+              tax_date: T.nilable(Date)
             ).returns(T.attached_class)
           end
           def self.new(
@@ -817,7 +823,10 @@ module Orb
             voided_at:,
             # This is true if the invoice will be automatically issued in the future, and
             # false otherwise.
-            will_auto_issue:
+            will_auto_issue:,
+            # The date tax is calculated as of, when it differs from the invoice date. `null`
+            # means the invoice date.
+            tax_date: nil
           )
           end
 
@@ -873,7 +882,8 @@ module Orb
                 sync_failed_at: T.nilable(Time),
                 total: String,
                 voided_at: T.nilable(Time),
-                will_auto_issue: T::Boolean
+                will_auto_issue: T::Boolean,
+                tax_date: T.nilable(Date)
               }
             )
           end

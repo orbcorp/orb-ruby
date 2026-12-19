@@ -44,6 +44,12 @@ module Orb
       sig { returns(T.nilable(Integer)) }
       attr_accessor :net_terms
 
+      # The date tax is calculated as of, when it should differ from the invoice date.
+      # `null` clears it. Can only be modified on draft invoices whose tax provider
+      # accepts a tax date.
+      sig { returns(T.nilable(Date)) }
+      attr_accessor :tax_date
+
       sig do
         params(
           invoice_id: String,
@@ -53,6 +59,7 @@ module Orb
             T.nilable(Orb::InvoiceUpdateParams::InvoiceDate::Variants),
           metadata: T.nilable(T::Hash[Symbol, T.nilable(String)]),
           net_terms: T.nilable(Integer),
+          tax_date: T.nilable(Date),
           request_options: Orb::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -78,6 +85,10 @@ module Orb
         # '0' here represents that the invoice is due on issue. Do not set this field if
         # you want to set a custom due date.
         net_terms: nil,
+        # The date tax is calculated as of, when it should differ from the invoice date.
+        # `null` clears it. Can only be modified on draft invoices whose tax provider
+        # accepts a tax date.
+        tax_date: nil,
         request_options: {}
       )
       end
@@ -92,6 +103,7 @@ module Orb
               T.nilable(Orb::InvoiceUpdateParams::InvoiceDate::Variants),
             metadata: T.nilable(T::Hash[Symbol, T.nilable(String)]),
             net_terms: T.nilable(Integer),
+            tax_date: T.nilable(Date),
             request_options: Orb::RequestOptions
           }
         )

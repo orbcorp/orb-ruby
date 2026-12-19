@@ -15,6 +15,7 @@ module Orb
         memo: String?,
         metadata: ::Hash[Symbol, String?]?,
         net_terms: Integer?,
+        tax_date: Date?,
         will_auto_issue: bool
       }
       & Orb::Internal::Type::request_parameters
@@ -49,6 +50,8 @@ module Orb
 
       attr_accessor net_terms: Integer?
 
+      attr_accessor tax_date: Date?
+
       attr_reader will_auto_issue: bool?
 
       def will_auto_issue=: (bool) -> bool
@@ -67,6 +70,7 @@ module Orb
         ?memo: String?,
         ?metadata: ::Hash[Symbol, String?]?,
         ?net_terms: Integer?,
+        ?tax_date: Date?,
         ?will_auto_issue: bool,
         ?request_options: Orb::request_opts
       ) -> void
@@ -85,6 +89,7 @@ module Orb
         memo: String?,
         metadata: ::Hash[Symbol, String?]?,
         net_terms: Integer?,
+        tax_date: Date?,
         will_auto_issue: bool,
         request_options: Orb::RequestOptions
       }

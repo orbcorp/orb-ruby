@@ -102,6 +102,13 @@ module Orb
       #   @return [Integer, nil]
       optional :net_terms, Integer, nil?: true
 
+      # @!attribute tax_date
+      #   The date tax is calculated as of, when it should differ from the invoice date.
+      #   Only for customers whose tax provider accepts a tax date.
+      #
+      #   @return [Date, nil]
+      optional :tax_date, Date, nil?: true
+
       # @!attribute will_auto_issue
       #   When true, auto-issues the invoice on the invoice date. If the invoice date is
       #   today's date or earlier, the invoice will be issued upon creation. When false,
@@ -110,7 +117,7 @@ module Orb
       #   @return [Boolean, nil]
       optional :will_auto_issue, Orb::Internal::Type::Boolean
 
-      # @!method initialize(currency:, invoice_date:, line_items:, auto_collection: nil, billing_entity_id: nil, customer_id: nil, discount: nil, due_date: nil, external_billing_entity_id: nil, external_customer_id: nil, memo: nil, metadata: nil, net_terms: nil, will_auto_issue: nil, request_options: {})
+      # @!method initialize(currency:, invoice_date:, line_items:, auto_collection: nil, billing_entity_id: nil, customer_id: nil, discount: nil, due_date: nil, external_billing_entity_id: nil, external_customer_id: nil, memo: nil, metadata: nil, net_terms: nil, tax_date: nil, will_auto_issue: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Orb::Models::InvoiceCreateParams} for more details.
       #
@@ -139,6 +146,8 @@ module Orb
       #   @param metadata [Hash{Symbol=>String, nil}, nil] User-specified key/value pairs for the resource. Individual keys can be removed
       #
       #   @param net_terms [Integer, nil] The number of days until the invoice is due, counting the start date as day 1, s
+      #
+      #   @param tax_date [Date, nil] The date tax is calculated as of, when it should differ from the invoice date. O
       #
       #   @param will_auto_issue [Boolean] When true, auto-issues the invoice on the invoice date. If the invoice date is t
       #

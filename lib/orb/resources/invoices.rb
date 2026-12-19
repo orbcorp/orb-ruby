@@ -13,7 +13,7 @@ module Orb
       #
       # This endpoint is used to create a one-off invoice for a customer.
       #
-      # @overload create(currency:, invoice_date:, line_items:, auto_collection: nil, billing_entity_id: nil, customer_id: nil, discount: nil, due_date: nil, external_billing_entity_id: nil, external_customer_id: nil, memo: nil, metadata: nil, net_terms: nil, will_auto_issue: nil, request_options: {})
+      # @overload create(currency:, invoice_date:, line_items:, auto_collection: nil, billing_entity_id: nil, customer_id: nil, discount: nil, due_date: nil, external_billing_entity_id: nil, external_customer_id: nil, memo: nil, metadata: nil, net_terms: nil, tax_date: nil, will_auto_issue: nil, request_options: {})
       #
       # @param currency [String] An ISO 4217 currency string. Must be the same as the customer's currency if it i
       #
@@ -41,6 +41,8 @@ module Orb
       #
       # @param net_terms [Integer, nil] The number of days until the invoice is due, counting the start date as day 1, s
       #
+      # @param tax_date [Date, nil] The date tax is calculated as of, when it should differ from the invoice date. O
+      #
       # @param will_auto_issue [Boolean] When true, auto-issues the invoice on the invoice date. If the invoice date is t
       #
       # @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}, nil]
@@ -65,7 +67,7 @@ module Orb
       # a `draft` state. `invoice_date` can only be modified for non-subscription
       # invoices.
       #
-      # @overload update(invoice_id, auto_collection: nil, due_date: nil, invoice_date: nil, metadata: nil, net_terms: nil, request_options: {})
+      # @overload update(invoice_id, auto_collection: nil, due_date: nil, invoice_date: nil, metadata: nil, net_terms: nil, tax_date: nil, request_options: {})
       #
       # @param invoice_id [String]
       #
@@ -78,6 +80,8 @@ module Orb
       # @param metadata [Hash{Symbol=>String, nil}, nil] User-specified key/value pairs for the resource. Individual keys can be removed
       #
       # @param net_terms [Integer, nil] The number of days until the invoice is due, counting the start date as day 1, s
+      #
+      # @param tax_date [Date, nil] The date tax is calculated as of, when it should differ from the invoice date. `
       #
       # @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -142,7 +146,7 @@ module Orb
       #
       # @param external_customer_id [String, nil]
       #
-      # @param include_zero_quantity_line_items [Boolean, nil] Whether to return line items with a quantity of zero. When omitted, Orb returns
+      # @param include_zero_quantity_line_items [Boolean, nil] Whether to return line items with a quantity of zero. When omitted, Orb follows
       #
       # @param invoice_date_gt [Time, nil]
       #
@@ -226,7 +230,7 @@ module Orb
       #
       # @param invoice_id [String]
       #
-      # @param include_zero_quantity_line_items [Boolean, nil] Whether to return line items with a quantity of zero. When omitted, Orb returns
+      # @param include_zero_quantity_line_items [Boolean, nil] Whether to return line items with a quantity of zero. When omitted, Orb follows
       #
       # @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -256,7 +260,7 @@ module Orb
       #
       # @param subscription_id [String]
       #
-      # @param include_zero_quantity_line_items [Boolean, nil] Whether to return line items with a quantity of zero. When omitted, Orb returns
+      # @param include_zero_quantity_line_items [Boolean, nil] Whether to return line items with a quantity of zero. When omitted, Orb follows
       #
       # @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}, nil]
       #

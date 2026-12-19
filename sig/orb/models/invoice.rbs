@@ -48,7 +48,8 @@ module Orb
         sync_failed_at: Time?,
         total: String,
         voided_at: Time?,
-        will_auto_issue: bool
+        will_auto_issue: bool,
+        tax_date: Date?
       }
 
     class Invoice < Orb::Internal::Type::BaseModel
@@ -146,6 +147,8 @@ module Orb
 
       attr_accessor will_auto_issue: bool
 
+      attr_accessor tax_date: Date?
+
       def initialize: (
         id: String,
         amount_due: String,
@@ -193,7 +196,8 @@ module Orb
         sync_failed_at: Time?,
         total: String,
         voided_at: Time?,
-        will_auto_issue: bool
+        will_auto_issue: bool,
+        ?tax_date: Date?
       ) -> void
 
       def to_hash: -> {
@@ -243,7 +247,8 @@ module Orb
         sync_failed_at: Time?,
         total: String,
         voided_at: Time?,
-        will_auto_issue: bool
+        will_auto_issue: bool,
+        tax_date: Date?
       }
 
       type auto_collection =
