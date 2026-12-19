@@ -298,6 +298,23 @@ module Orb
       end
       attr_writer :default_payment_method
 
+      # Settings Orb passes to a third-party invoicing provider (currently Stripe
+      # Invoicing) when it creates this customer's invoices there. Only used when the
+      # customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+      # issued through Orb Invoicing. Applies to invoices synced after it's set. To
+      # limit the payment methods Orb uses when it collects payment itself, use
+      # `payment_configuration`.
+      sig { returns(T.nilable(Orb::Customer::InvoicingProviderConfiguration)) }
+      attr_reader :invoicing_provider_configuration
+
+      sig do
+        params(
+          invoicing_provider_configuration:
+            T.nilable(Orb::Customer::InvoicingProviderConfiguration::OrHash)
+        ).void
+      end
+      attr_writer :invoicing_provider_configuration
+
       # Payment configuration for the customer, applicable when using Orb Invoicing with
       # a supported payment provider such as Stripe.
       sig { returns(T.nilable(Orb::Customer::PaymentConfiguration)) }
@@ -370,6 +387,8 @@ module Orb
           billing_entity_id: T.nilable(String),
           default_payment_method:
             T.nilable(Orb::Customer::DefaultPaymentMethod::OrHash),
+          invoicing_provider_configuration:
+            T.nilable(Orb::Customer::InvoicingProviderConfiguration::OrHash),
           payment_configuration:
             T.nilable(Orb::Customer::PaymentConfiguration::OrHash),
           reporting_configuration:
@@ -590,6 +609,13 @@ module Orb
         # The serialization is intentionally minimal for now; provider-pulled details
         # (e.g. card display metadata) will be added over time.
         default_payment_method: nil,
+        # Settings Orb passes to a third-party invoicing provider (currently Stripe
+        # Invoicing) when it creates this customer's invoices there. Only used when the
+        # customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+        # issued through Orb Invoicing. Applies to invoices synced after it's set. To
+        # limit the payment methods Orb uses when it collects payment itself, use
+        # `payment_configuration`.
+        invoicing_provider_configuration: nil,
         # Payment configuration for the customer, applicable when using Orb Invoicing with
         # a supported payment provider such as Stripe.
         payment_configuration: nil,
@@ -629,6 +655,8 @@ module Orb
             billing_entity_id: T.nilable(String),
             default_payment_method:
               T.nilable(Orb::Customer::DefaultPaymentMethod),
+            invoicing_provider_configuration:
+              T.nilable(Orb::Customer::InvoicingProviderConfiguration),
             payment_configuration:
               T.nilable(Orb::Customer::PaymentConfiguration),
             reporting_configuration:
@@ -974,6 +1002,240 @@ module Orb
             )
           end
           def self.values
+          end
+        end
+      end
+
+      class InvoicingProviderConfiguration < Orb::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              Orb::Customer::InvoicingProviderConfiguration,
+              Orb::Internal::AnyHash
+            )
+          end
+
+        # Settings for each third-party invoicing provider. Each provider can appear at
+        # most once.
+        sig do
+          returns(
+            T.nilable(
+              T::Array[
+                Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider
+              ]
+            )
+          )
+        end
+        attr_reader :invoicing_providers
+
+        sig do
+          params(
+            invoicing_providers:
+              T::Array[
+                Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::OrHash
+              ]
+          ).void
+        end
+        attr_writer :invoicing_providers
+
+        # Settings Orb passes to a third-party invoicing provider (currently Stripe
+        # Invoicing) when it creates this customer's invoices there. Only used when the
+        # customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+        # issued through Orb Invoicing. Applies to invoices synced after it's set. To
+        # limit the payment methods Orb uses when it collects payment itself, use
+        # `payment_configuration`.
+        sig do
+          params(
+            invoicing_providers:
+              T::Array[
+                Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::OrHash
+              ]
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # Settings for each third-party invoicing provider. Each provider can appear at
+          # most once.
+          invoicing_providers: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              invoicing_providers:
+                T::Array[
+                  Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider
+                ]
+            }
+          )
+        end
+        def to_hash
+        end
+
+        class InvoicingProvider < Orb::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider,
+                Orb::Internal::AnyHash
+              )
+            end
+
+          # The third-party invoicing provider these settings are for. `stripe` is Stripe
+          # Invoicing.
+          sig do
+            returns(
+              Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::ProviderType::TaggedSymbol
+            )
+          end
+          attr_accessor :provider_type
+
+          # Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+          # the Stripe customer's default custom fields; an empty list sends none.
+          sig do
+            returns(
+              T.nilable(
+                T::Array[
+                  Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::CustomField
+                ]
+              )
+            )
+          end
+          attr_accessor :custom_fields
+
+          # Footer text shown on the Stripe invoice.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :footer
+
+          # Stripe payment method types offered on the invoice, sent as
+          # `payment_settings.payment_method_types`. Not sent when Stripe charges the
+          # invoice automatically.
+          sig { returns(T.nilable(T::Array[String])) }
+          attr_accessor :payment_method_types
+
+          # ID of the Stripe invoice rendering template to use, sent as
+          # `rendering.template`.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :rendering_template
+
+          # Settings for one third-party invoicing provider. A setting left null isn't sent,
+          # so the provider's own default applies.
+          sig do
+            params(
+              provider_type:
+                Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::ProviderType::OrSymbol,
+              custom_fields:
+                T.nilable(
+                  T::Array[
+                    Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::CustomField::OrHash
+                  ]
+                ),
+              footer: T.nilable(String),
+              payment_method_types: T.nilable(T::Array[String]),
+              rendering_template: T.nilable(String)
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # The third-party invoicing provider these settings are for. `stripe` is Stripe
+            # Invoicing.
+            provider_type:,
+            # Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+            # the Stripe customer's default custom fields; an empty list sends none.
+            custom_fields: nil,
+            # Footer text shown on the Stripe invoice.
+            footer: nil,
+            # Stripe payment method types offered on the invoice, sent as
+            # `payment_settings.payment_method_types`. Not sent when Stripe charges the
+            # invoice automatically.
+            payment_method_types: nil,
+            # ID of the Stripe invoice rendering template to use, sent as
+            # `rendering.template`.
+            rendering_template: nil
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                provider_type:
+                  Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::ProviderType::TaggedSymbol,
+                custom_fields:
+                  T.nilable(
+                    T::Array[
+                      Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::CustomField
+                    ]
+                  ),
+                footer: T.nilable(String),
+                payment_method_types: T.nilable(T::Array[String]),
+                rendering_template: T.nilable(String)
+              }
+            )
+          end
+          def to_hash
+          end
+
+          # The third-party invoicing provider these settings are for. `stripe` is Stripe
+          # Invoicing.
+          module ProviderType
+            extend Orb::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::ProviderType
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            STRIPE =
+              T.let(
+                :stripe,
+                Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::ProviderType::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::ProviderType::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+
+          class CustomField < Orb::Internal::Type::BaseModel
+            OrHash =
+              T.type_alias do
+                T.any(
+                  Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::CustomField,
+                  Orb::Internal::AnyHash
+                )
+              end
+
+            # The custom field's label, up to 40 characters.
+            sig { returns(String) }
+            attr_accessor :name
+
+            # The custom field's value, up to 140 characters.
+            sig { returns(String) }
+            attr_accessor :value
+
+            sig do
+              params(name: String, value: String).returns(T.attached_class)
+            end
+            def self.new(
+              # The custom field's label, up to 40 characters.
+              name:,
+              # The custom field's value, up to 140 characters.
+              value:
+            )
+            end
+
+            sig { override.returns({ name: String, value: String }) }
+            def to_hash
+            end
           end
         end
       end

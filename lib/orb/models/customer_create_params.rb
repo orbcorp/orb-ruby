@@ -89,6 +89,19 @@ module Orb
       #   @return [Orb::Models::CustomerHierarchyConfig, nil]
       optional :hierarchy, -> { Orb::CustomerHierarchyConfig }, nil?: true
 
+      # @!attribute invoicing_provider_configuration
+      #   Settings Orb passes to a third-party invoicing provider (currently Stripe
+      #   Invoicing) when it creates this customer's invoices there. Only used when the
+      #   customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+      #   issued through Orb Invoicing. Applies to invoices synced after it's set. To
+      #   limit the payment methods Orb uses when it collects payment itself, use
+      #   `payment_configuration`.
+      #
+      #   @return [Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration, nil]
+      optional :invoicing_provider_configuration,
+               -> { Orb::CustomerCreateParams::InvoicingProviderConfiguration },
+               nil?: true
+
       # @!attribute metadata
       #   User-specified key/value pairs for the resource. Individual keys can be removed
       #   by setting the value to `null`, and the entire metadata mapping can be cleared
@@ -305,7 +318,7 @@ module Orb
       #   @return [String, nil]
       optional :timezone, String, nil?: true
 
-      # @!method initialize(email:, name:, accounting_sync_configuration: nil, additional_emails: nil, auto_collection: nil, auto_issuance: nil, billing_address: nil, billing_entity_id: nil, currency: nil, email_delivery: nil, external_customer_id: nil, hierarchy: nil, metadata: nil, payment_configuration: nil, payment_provider: nil, payment_provider_id: nil, reporting_configuration: nil, shipping_address: nil, tax_configuration: nil, tax_id: nil, tax_ids: nil, timezone: nil, request_options: {})
+      # @!method initialize(email:, name:, accounting_sync_configuration: nil, additional_emails: nil, auto_collection: nil, auto_issuance: nil, billing_address: nil, billing_entity_id: nil, currency: nil, email_delivery: nil, external_customer_id: nil, hierarchy: nil, invoicing_provider_configuration: nil, metadata: nil, payment_configuration: nil, payment_provider: nil, payment_provider_id: nil, reporting_configuration: nil, shipping_address: nil, tax_configuration: nil, tax_id: nil, tax_ids: nil, timezone: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Orb::Models::CustomerCreateParams} for more details.
       #
@@ -333,6 +346,8 @@ module Orb
       #
       #   @param hierarchy [Orb::Models::CustomerHierarchyConfig, nil] The hierarchical relationships for this customer.
       #
+      #   @param invoicing_provider_configuration [Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration, nil] Settings Orb passes to a third-party invoicing provider (currently Stripe Invoic
+      #
       #   @param metadata [Hash{Symbol=>String, nil}, nil] User-specified key/value pairs for the resource. Individual keys can be removed
       #
       #   @param payment_configuration [Orb::Models::CustomerCreateParams::PaymentConfiguration, nil] Payment configuration for the customer, applicable when using Orb Invoicing with
@@ -354,6 +369,122 @@ module Orb
       #   @param timezone [String, nil] A timezone identifier from the IANA timezone database, such as `"America/Los_Ang
       #
       #   @param request_options [Orb::RequestOptions, Hash{Symbol=>Object}]
+
+      class InvoicingProviderConfiguration < Orb::Internal::Type::BaseModel
+        # @!attribute invoicing_providers
+        #   Settings for each third-party invoicing provider. Each provider can appear at
+        #   most once.
+        #
+        #   @return [Array<Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider>, nil]
+        optional :invoicing_providers,
+                 -> { Orb::Internal::Type::ArrayOf[Orb::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider] }
+
+        # @!method initialize(invoicing_providers: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration} for more
+        #   details.
+        #
+        #   Settings Orb passes to a third-party invoicing provider (currently Stripe
+        #   Invoicing) when it creates this customer's invoices there. Only used when the
+        #   customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+        #   issued through Orb Invoicing. Applies to invoices synced after it's set. To
+        #   limit the payment methods Orb uses when it collects payment itself, use
+        #   `payment_configuration`.
+        #
+        #   @param invoicing_providers [Array<Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider>] Settings for each third-party invoicing provider. Each provider can appear at mo
+
+        class InvoicingProvider < Orb::Internal::Type::BaseModel
+          # @!attribute provider_type
+          #   The third-party invoicing provider these settings are for. `stripe` is Stripe
+          #   Invoicing.
+          #
+          #   @return [Symbol, Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider::ProviderType]
+          required :provider_type,
+                   enum: -> { Orb::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider::ProviderType }
+
+          # @!attribute custom_fields
+          #   Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+          #   the Stripe customer's default custom fields; an empty list sends none.
+          #
+          #   @return [Array<Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider::CustomField>, nil]
+          optional :custom_fields,
+                   -> {
+                     Orb::Internal::Type::ArrayOf[Orb::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider::CustomField]
+                   },
+                   nil?: true
+
+          # @!attribute footer
+          #   Footer text shown on the Stripe invoice.
+          #
+          #   @return [String, nil]
+          optional :footer, String, nil?: true
+
+          # @!attribute payment_method_types
+          #   Stripe payment method types offered on the invoice, sent as
+          #   `payment_settings.payment_method_types`. Not sent when Stripe charges the
+          #   invoice automatically.
+          #
+          #   @return [Array<String>, nil]
+          optional :payment_method_types, Orb::Internal::Type::ArrayOf[String], nil?: true
+
+          # @!attribute rendering_template
+          #   ID of the Stripe invoice rendering template to use, sent as
+          #   `rendering.template`.
+          #
+          #   @return [String, nil]
+          optional :rendering_template, String, nil?: true
+
+          # @!method initialize(provider_type:, custom_fields: nil, footer: nil, payment_method_types: nil, rendering_template: nil)
+          #   Some parameter documentations has been truncated, see
+          #   {Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider}
+          #   for more details.
+          #
+          #   Settings for one third-party invoicing provider. A setting left null isn't sent,
+          #   so the provider's own default applies.
+          #
+          #   @param provider_type [Symbol, Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider::ProviderType] The third-party invoicing provider these settings are for. `stripe` is Stripe In
+          #
+          #   @param custom_fields [Array<Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider::CustomField>, nil] Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds th
+          #
+          #   @param footer [String, nil] Footer text shown on the Stripe invoice.
+          #
+          #   @param payment_method_types [Array<String>, nil] Stripe payment method types offered on the invoice, sent as `payment_settings.pa
+          #
+          #   @param rendering_template [String, nil] ID of the Stripe invoice rendering template to use, sent as `rendering.template`
+
+          # The third-party invoicing provider these settings are for. `stripe` is Stripe
+          # Invoicing.
+          #
+          # @see Orb::Models::CustomerCreateParams::InvoicingProviderConfiguration::InvoicingProvider#provider_type
+          module ProviderType
+            extend Orb::Internal::Type::Enum
+
+            STRIPE = :stripe
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
+
+          class CustomField < Orb::Internal::Type::BaseModel
+            # @!attribute name
+            #   The custom field's label, up to 40 characters.
+            #
+            #   @return [String]
+            required :name, String
+
+            # @!attribute value
+            #   The custom field's value, up to 140 characters.
+            #
+            #   @return [String]
+            required :value, String
+
+            # @!method initialize(name:, value:)
+            #   @param name [String] The custom field's label, up to 40 characters.
+            #
+            #   @param value [String] The custom field's value, up to 140 characters.
+          end
+        end
+      end
 
       class PaymentConfiguration < Orb::Internal::Type::BaseModel
         # @!attribute payment_providers

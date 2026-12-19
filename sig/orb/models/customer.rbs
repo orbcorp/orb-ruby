@@ -28,6 +28,7 @@ module Orb
         automatic_tax_enabled: bool?,
         billing_entity_id: String?,
         default_payment_method: Orb::Customer::DefaultPaymentMethod?,
+        invoicing_provider_configuration: Orb::Customer::InvoicingProviderConfiguration?,
         payment_configuration: Orb::Customer::PaymentConfiguration?,
         reporting_configuration: Orb::Customer::ReportingConfiguration?
       }
@@ -85,6 +86,8 @@ module Orb
 
       attr_accessor default_payment_method: Orb::Customer::DefaultPaymentMethod?
 
+      attr_accessor invoicing_provider_configuration: Orb::Customer::InvoicingProviderConfiguration?
+
       attr_accessor payment_configuration: Orb::Customer::PaymentConfiguration?
 
       attr_accessor reporting_configuration: Orb::Customer::ReportingConfiguration?
@@ -116,6 +119,7 @@ module Orb
         ?automatic_tax_enabled: bool?,
         ?billing_entity_id: String?,
         ?default_payment_method: Orb::Customer::DefaultPaymentMethod?,
+        ?invoicing_provider_configuration: Orb::Customer::InvoicingProviderConfiguration?,
         ?payment_configuration: Orb::Customer::PaymentConfiguration?,
         ?reporting_configuration: Orb::Customer::ReportingConfiguration?
       ) -> void
@@ -147,6 +151,7 @@ module Orb
         automatic_tax_enabled: bool?,
         billing_entity_id: String?,
         default_payment_method: Orb::Customer::DefaultPaymentMethod?,
+        invoicing_provider_configuration: Orb::Customer::InvoicingProviderConfiguration?,
         payment_configuration: Orb::Customer::PaymentConfiguration?,
         reporting_configuration: Orb::Customer::ReportingConfiguration?
       }
@@ -308,6 +313,86 @@ module Orb
           CRYPTO: :crypto
 
           def self?.values: -> ::Array[Orb::Models::Customer::DefaultPaymentMethod::payment_method_type]
+        end
+      end
+
+      type invoicing_provider_configuration =
+        {
+          invoicing_providers: ::Array[Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider]
+        }
+
+      class InvoicingProviderConfiguration < Orb::Internal::Type::BaseModel
+        attr_reader invoicing_providers: ::Array[Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider]?
+
+        def invoicing_providers=: (
+          ::Array[Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider]
+        ) -> ::Array[Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider]
+
+        def initialize: (
+          ?invoicing_providers: ::Array[Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider]
+        ) -> void
+
+        def to_hash: -> {
+          invoicing_providers: ::Array[Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider]
+        }
+
+        type invoicing_provider =
+          {
+            provider_type: Orb::Models::Customer::InvoicingProviderConfiguration::InvoicingProvider::provider_type,
+            custom_fields: ::Array[Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::CustomField]?,
+            footer: String?,
+            payment_method_types: ::Array[String]?,
+            rendering_template: String?
+          }
+
+        class InvoicingProvider < Orb::Internal::Type::BaseModel
+          attr_accessor provider_type: Orb::Models::Customer::InvoicingProviderConfiguration::InvoicingProvider::provider_type
+
+          attr_accessor custom_fields: ::Array[Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::CustomField]?
+
+          attr_accessor footer: String?
+
+          attr_accessor payment_method_types: ::Array[String]?
+
+          attr_accessor rendering_template: String?
+
+          def initialize: (
+            provider_type: Orb::Models::Customer::InvoicingProviderConfiguration::InvoicingProvider::provider_type,
+            ?custom_fields: ::Array[Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::CustomField]?,
+            ?footer: String?,
+            ?payment_method_types: ::Array[String]?,
+            ?rendering_template: String?
+          ) -> void
+
+          def to_hash: -> {
+            provider_type: Orb::Models::Customer::InvoicingProviderConfiguration::InvoicingProvider::provider_type,
+            custom_fields: ::Array[Orb::Customer::InvoicingProviderConfiguration::InvoicingProvider::CustomField]?,
+            footer: String?,
+            payment_method_types: ::Array[String]?,
+            rendering_template: String?
+          }
+
+          type provider_type = :stripe
+
+          module ProviderType
+            extend Orb::Internal::Type::Enum
+
+            STRIPE: :stripe
+
+            def self?.values: -> ::Array[Orb::Models::Customer::InvoicingProviderConfiguration::InvoicingProvider::provider_type]
+          end
+
+          type custom_field = { name: String, value: String }
+
+          class CustomField < Orb::Internal::Type::BaseModel
+            attr_accessor name: String
+
+            attr_accessor value: String
+
+            def initialize: (name: String, value: String) -> void
+
+            def to_hash: -> { name: String, value: String }
+          end
         end
       end
 

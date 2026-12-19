@@ -116,6 +116,10 @@ module Orb
           email_delivery: T.nilable(T::Boolean),
           external_customer_id: T.nilable(String),
           hierarchy: T.nilable(Orb::CustomerHierarchyConfig::OrHash),
+          invoicing_provider_configuration:
+            T.nilable(
+              Orb::CustomerCreateParams::InvoicingProviderConfiguration::OrHash
+            ),
           metadata: T.nilable(T::Hash[Symbol, T.nilable(String)]),
           payment_configuration:
             T.nilable(Orb::CustomerCreateParams::PaymentConfiguration::OrHash),
@@ -177,6 +181,13 @@ module Orb
         external_customer_id: nil,
         # The hierarchical relationships for this customer.
         hierarchy: nil,
+        # Settings Orb passes to a third-party invoicing provider (currently Stripe
+        # Invoicing) when it creates this customer's invoices there. Only used when the
+        # customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+        # issued through Orb Invoicing. Applies to invoices synced after it's set. To
+        # limit the payment methods Orb uses when it collects payment itself, use
+        # `payment_configuration`.
+        invoicing_provider_configuration: nil,
         # User-specified key/value pairs for the resource. Individual keys can be removed
         # by setting the value to `null`, and the entire metadata mapping can be cleared
         # by setting `metadata` to `null`.
@@ -379,6 +390,10 @@ module Orb
           email_delivery: T.nilable(T::Boolean),
           external_customer_id: T.nilable(String),
           hierarchy: T.nilable(Orb::CustomerHierarchyConfig::OrHash),
+          invoicing_provider_configuration:
+            T.nilable(
+              Orb::CustomerUpdateParams::InvoicingProviderConfiguration::OrHash
+            ),
           metadata: T.nilable(T::Hash[Symbol, T.nilable(String)]),
           name: T.nilable(String),
           payment_configuration:
@@ -444,6 +459,14 @@ module Orb
         external_customer_id: nil,
         # The hierarchical relationships for this customer.
         hierarchy: nil,
+        # Settings Orb passes to a third-party invoicing provider (currently Stripe
+        # Invoicing) when it creates this customer's invoices there. Only used when the
+        # customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+        # issued through Orb Invoicing. Applies to invoices synced after it's set. To
+        # limit the payment methods Orb uses when it collects payment itself, use
+        # `payment_configuration`. Replaces the customer's current invoicing provider
+        # configuration; pass `null` to clear it.
+        invoicing_provider_configuration: nil,
         # User-specified key/value pairs for the resource. Individual keys can be removed
         # by setting the value to `null`, and the entire metadata mapping can be cleared
         # by setting `metadata` to `null`.
@@ -842,6 +865,10 @@ module Orb
           email_delivery: T.nilable(T::Boolean),
           external_customer_id: T.nilable(String),
           hierarchy: T.nilable(Orb::CustomerHierarchyConfig::OrHash),
+          invoicing_provider_configuration:
+            T.nilable(
+              Orb::CustomerUpdateByExternalIDParams::InvoicingProviderConfiguration::OrHash
+            ),
           metadata: T.nilable(T::Hash[Symbol, T.nilable(String)]),
           name: T.nilable(String),
           payment_configuration:
@@ -911,6 +938,14 @@ module Orb
         external_customer_id: nil,
         # The hierarchical relationships for this customer.
         hierarchy: nil,
+        # Settings Orb passes to a third-party invoicing provider (currently Stripe
+        # Invoicing) when it creates this customer's invoices there. Only used when the
+        # customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+        # issued through Orb Invoicing. Applies to invoices synced after it's set. To
+        # limit the payment methods Orb uses when it collects payment itself, use
+        # `payment_configuration`. Replaces the customer's current invoicing provider
+        # configuration; pass `null` to clear it.
+        invoicing_provider_configuration: nil,
         # User-specified key/value pairs for the resource. Individual keys can be removed
         # by setting the value to `null`, and the entire metadata mapping can be cleared
         # by setting `metadata` to `null`.
