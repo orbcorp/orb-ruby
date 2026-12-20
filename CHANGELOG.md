@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.73.0](https://github.com/orbcorp/orb-ruby/compare/v1.72.0...v1.73.0) (2026-12-20)
+
+
+### Features
+
+* **api:** api update ([20b1b5d](https://github.com/orbcorp/orb-ruby/commit/20b1b5d85892e909c619a03dd4a829a592fbae3f))
+
 ## [1.72.0](https://github.com/orbcorp/orb-ruby/compare/v1.71.0...v1.72.0) (2026-12-19)
 
 
