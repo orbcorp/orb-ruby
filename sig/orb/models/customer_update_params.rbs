@@ -307,6 +307,7 @@ module Orb
         | Orb::CustomerUpdateParams::TaxConfiguration::Numeral
         | Orb::CustomerUpdateParams::TaxConfiguration::Anrok
         | Orb::CustomerUpdateParams::TaxConfiguration::Stripe
+        | Orb::CustomerUpdateParams::TaxConfiguration::Taxwire
 
       module TaxConfiguration
         extend Orb::Internal::Type::Union
@@ -388,6 +389,33 @@ module Orb
           def to_hash: -> {
             tax_exempt: bool,
             tax_provider: :stripe,
+            automatic_tax_enabled: bool?
+          }
+        end
+
+        type taxwire =
+          {
+            tax_exempt: bool,
+            tax_provider: :taxwire,
+            automatic_tax_enabled: bool?
+          }
+
+        class Taxwire < Orb::Internal::Type::BaseModel
+          attr_accessor tax_exempt: bool
+
+          attr_accessor tax_provider: :taxwire
+
+          attr_accessor automatic_tax_enabled: bool?
+
+          def initialize: (
+            tax_exempt: bool,
+            ?automatic_tax_enabled: bool?,
+            ?tax_provider: :taxwire
+          ) -> void
+
+          def to_hash: -> {
+            tax_exempt: bool,
+            tax_provider: :taxwire,
             automatic_tax_enabled: bool?
           }
         end

@@ -186,6 +186,11 @@ module Orb
               :stripe_tax,
               Orb::Item::ExternalConnection::ExternalConnectionName::TaggedSymbol
             )
+          TAXWIRE =
+            T.let(
+              :taxwire,
+              Orb::Item::ExternalConnection::ExternalConnectionName::TaggedSymbol
+            )
 
           sig do
             override.returns(

@@ -68,6 +68,7 @@ module Orb
           | :anrok
           | :numeral
           | :stripe_tax
+          | :taxwire
 
         module ExternalConnectionName
           extend Orb::Internal::Type::Enum
@@ -81,6 +82,7 @@ module Orb
           ANROK: :anrok
           NUMERAL: :numeral
           STRIPE_TAX: :stripe_tax
+          TAXWIRE: :taxwire
 
           def self?.values: -> ::Array[Orb::Models::ItemUpdateParams::ExternalConnection::external_connection_name]
         end

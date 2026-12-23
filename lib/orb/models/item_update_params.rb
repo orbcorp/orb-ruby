@@ -83,6 +83,7 @@ module Orb
           ANROK = :anrok
           NUMERAL = :numeral
           STRIPE_TAX = :stripe_tax
+          TAXWIRE = :taxwire
 
           # @!method self.values
           #   @return [Array<Symbol>]

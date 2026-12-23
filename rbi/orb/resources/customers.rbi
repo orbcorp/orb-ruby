@@ -137,7 +137,8 @@ module Orb
                 Orb::NewSphereConfiguration::OrHash,
                 Orb::CustomerCreateParams::TaxConfiguration::Numeral::OrHash,
                 Orb::CustomerCreateParams::TaxConfiguration::Anrok::OrHash,
-                Orb::CustomerCreateParams::TaxConfiguration::Stripe::OrHash
+                Orb::CustomerCreateParams::TaxConfiguration::Stripe::OrHash,
+                Orb::CustomerCreateParams::TaxConfiguration::Taxwire::OrHash
               )
             ),
           tax_id: T.nilable(Orb::CustomerTaxID::OrHash),
@@ -412,7 +413,8 @@ module Orb
                 Orb::NewSphereConfiguration::OrHash,
                 Orb::CustomerUpdateParams::TaxConfiguration::Numeral::OrHash,
                 Orb::CustomerUpdateParams::TaxConfiguration::Anrok::OrHash,
-                Orb::CustomerUpdateParams::TaxConfiguration::Stripe::OrHash
+                Orb::CustomerUpdateParams::TaxConfiguration::Stripe::OrHash,
+                Orb::CustomerUpdateParams::TaxConfiguration::Taxwire::OrHash
               )
             ),
           tax_id: T.nilable(Orb::CustomerTaxID::OrHash),
@@ -891,7 +893,8 @@ module Orb
                 Orb::NewSphereConfiguration::OrHash,
                 Orb::CustomerUpdateByExternalIDParams::TaxConfiguration::Numeral::OrHash,
                 Orb::CustomerUpdateByExternalIDParams::TaxConfiguration::Anrok::OrHash,
-                Orb::CustomerUpdateByExternalIDParams::TaxConfiguration::Stripe::OrHash
+                Orb::CustomerUpdateByExternalIDParams::TaxConfiguration::Stripe::OrHash,
+                Orb::CustomerUpdateByExternalIDParams::TaxConfiguration::Taxwire::OrHash
               )
             ),
           tax_id: T.nilable(Orb::CustomerTaxID::OrHash),

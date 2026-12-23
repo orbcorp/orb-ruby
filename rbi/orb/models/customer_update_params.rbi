@@ -185,7 +185,8 @@ module Orb
               Orb::NewSphereConfiguration,
               Orb::CustomerUpdateParams::TaxConfiguration::Numeral,
               Orb::CustomerUpdateParams::TaxConfiguration::Anrok,
-              Orb::CustomerUpdateParams::TaxConfiguration::Stripe
+              Orb::CustomerUpdateParams::TaxConfiguration::Stripe,
+              Orb::CustomerUpdateParams::TaxConfiguration::Taxwire
             )
           )
         )
@@ -392,7 +393,8 @@ module Orb
                 Orb::NewSphereConfiguration::OrHash,
                 Orb::CustomerUpdateParams::TaxConfiguration::Numeral::OrHash,
                 Orb::CustomerUpdateParams::TaxConfiguration::Anrok::OrHash,
-                Orb::CustomerUpdateParams::TaxConfiguration::Stripe::OrHash
+                Orb::CustomerUpdateParams::TaxConfiguration::Stripe::OrHash,
+                Orb::CustomerUpdateParams::TaxConfiguration::Taxwire::OrHash
               )
             ),
           tax_id: T.nilable(Orb::CustomerTaxID::OrHash),
@@ -667,7 +669,8 @@ module Orb
                   Orb::NewSphereConfiguration,
                   Orb::CustomerUpdateParams::TaxConfiguration::Numeral,
                   Orb::CustomerUpdateParams::TaxConfiguration::Anrok,
-                  Orb::CustomerUpdateParams::TaxConfiguration::Stripe
+                  Orb::CustomerUpdateParams::TaxConfiguration::Stripe,
+                  Orb::CustomerUpdateParams::TaxConfiguration::Taxwire
                 )
               ),
             tax_id: T.nilable(Orb::CustomerTaxID),
@@ -1144,7 +1147,8 @@ module Orb
               Orb::NewSphereConfiguration,
               Orb::CustomerUpdateParams::TaxConfiguration::Numeral,
               Orb::CustomerUpdateParams::TaxConfiguration::Anrok,
-              Orb::CustomerUpdateParams::TaxConfiguration::Stripe
+              Orb::CustomerUpdateParams::TaxConfiguration::Stripe,
+              Orb::CustomerUpdateParams::TaxConfiguration::Taxwire
             )
           end
 
@@ -1279,6 +1283,55 @@ module Orb
             # from account-level setting. When true or false, overrides the account setting.
             automatic_tax_enabled: nil,
             tax_provider: :stripe
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                tax_exempt: T::Boolean,
+                tax_provider: Symbol,
+                automatic_tax_enabled: T.nilable(T::Boolean)
+              }
+            )
+          end
+          def to_hash
+          end
+        end
+
+        class Taxwire < Orb::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Orb::CustomerUpdateParams::TaxConfiguration::Taxwire,
+                Orb::Internal::AnyHash
+              )
+            end
+
+          sig { returns(T::Boolean) }
+          attr_accessor :tax_exempt
+
+          sig { returns(Symbol) }
+          attr_accessor :tax_provider
+
+          # Whether to automatically calculate tax for this customer. When null, inherits
+          # from account-level setting. When true or false, overrides the account setting.
+          sig { returns(T.nilable(T::Boolean)) }
+          attr_accessor :automatic_tax_enabled
+
+          sig do
+            params(
+              tax_exempt: T::Boolean,
+              automatic_tax_enabled: T.nilable(T::Boolean),
+              tax_provider: Symbol
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            tax_exempt:,
+            # Whether to automatically calculate tax for this customer. When null, inherits
+            # from account-level setting. When true or false, overrides the account setting.
+            automatic_tax_enabled: nil,
+            tax_provider: :taxwire
           )
           end
 

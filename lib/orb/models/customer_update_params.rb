@@ -163,7 +163,7 @@ module Orb
 
       # @!attribute tax_configuration
       #
-      #   @return [Orb::Models::NewAvalaraTaxConfiguration, Orb::Models::NewTaxJarConfiguration, Orb::Models::NewSphereConfiguration, Orb::Models::CustomerUpdateParams::TaxConfiguration::Numeral, Orb::Models::CustomerUpdateParams::TaxConfiguration::Anrok, Orb::Models::CustomerUpdateParams::TaxConfiguration::Stripe, nil]
+      #   @return [Orb::Models::NewAvalaraTaxConfiguration, Orb::Models::NewTaxJarConfiguration, Orb::Models::NewSphereConfiguration, Orb::Models::CustomerUpdateParams::TaxConfiguration::Numeral, Orb::Models::CustomerUpdateParams::TaxConfiguration::Anrok, Orb::Models::CustomerUpdateParams::TaxConfiguration::Stripe, Orb::Models::CustomerUpdateParams::TaxConfiguration::Taxwire, nil]
       optional :tax_configuration, union: -> { Orb::CustomerUpdateParams::TaxConfiguration }, nil?: true
 
       # @!attribute tax_id
@@ -375,7 +375,7 @@ module Orb
       #
       #   @param shipping_address [Orb::Models::AddressInput, nil]
       #
-      #   @param tax_configuration [Orb::Models::NewAvalaraTaxConfiguration, Orb::Models::NewTaxJarConfiguration, Orb::Models::NewSphereConfiguration, Orb::Models::CustomerUpdateParams::TaxConfiguration::Numeral, Orb::Models::CustomerUpdateParams::TaxConfiguration::Anrok, Orb::Models::CustomerUpdateParams::TaxConfiguration::Stripe, nil]
+      #   @param tax_configuration [Orb::Models::NewAvalaraTaxConfiguration, Orb::Models::NewTaxJarConfiguration, Orb::Models::NewSphereConfiguration, Orb::Models::CustomerUpdateParams::TaxConfiguration::Numeral, Orb::Models::CustomerUpdateParams::TaxConfiguration::Anrok, Orb::Models::CustomerUpdateParams::TaxConfiguration::Stripe, Orb::Models::CustomerUpdateParams::TaxConfiguration::Taxwire, nil]
       #
       #   @param tax_id [Orb::Models::CustomerTaxID, nil] Tax IDs are commonly required to be displayed on customer invoices, which are ad
       #
@@ -603,6 +603,8 @@ module Orb
 
         variant :stripe, -> { Orb::CustomerUpdateParams::TaxConfiguration::Stripe }
 
+        variant :taxwire, -> { Orb::CustomerUpdateParams::TaxConfiguration::Taxwire }
+
         class Numeral < Orb::Internal::Type::BaseModel
           # @!attribute tax_exempt
           #
@@ -690,8 +692,37 @@ module Orb
           #   @param tax_provider [Symbol, :stripe]
         end
 
+        class Taxwire < Orb::Internal::Type::BaseModel
+          # @!attribute tax_exempt
+          #
+          #   @return [Boolean]
+          required :tax_exempt, Orb::Internal::Type::Boolean
+
+          # @!attribute tax_provider
+          #
+          #   @return [Symbol, :taxwire]
+          required :tax_provider, const: :taxwire
+
+          # @!attribute automatic_tax_enabled
+          #   Whether to automatically calculate tax for this customer. When null, inherits
+          #   from account-level setting. When true or false, overrides the account setting.
+          #
+          #   @return [Boolean, nil]
+          optional :automatic_tax_enabled, Orb::Internal::Type::Boolean, nil?: true
+
+          # @!method initialize(tax_exempt:, automatic_tax_enabled: nil, tax_provider: :taxwire)
+          #   Some parameter documentations has been truncated, see
+          #   {Orb::Models::CustomerUpdateParams::TaxConfiguration::Taxwire} for more details.
+          #
+          #   @param tax_exempt [Boolean]
+          #
+          #   @param automatic_tax_enabled [Boolean, nil] Whether to automatically calculate tax for this customer. When null, inherits fr
+          #
+          #   @param tax_provider [Symbol, :taxwire]
+        end
+
         # @!method self.variants
-        #   @return [Array(Orb::Models::NewAvalaraTaxConfiguration, Orb::Models::NewTaxJarConfiguration, Orb::Models::NewSphereConfiguration, Orb::Models::CustomerUpdateParams::TaxConfiguration::Numeral, Orb::Models::CustomerUpdateParams::TaxConfiguration::Anrok, Orb::Models::CustomerUpdateParams::TaxConfiguration::Stripe)]
+        #   @return [Array(Orb::Models::NewAvalaraTaxConfiguration, Orb::Models::NewTaxJarConfiguration, Orb::Models::NewSphereConfiguration, Orb::Models::CustomerUpdateParams::TaxConfiguration::Numeral, Orb::Models::CustomerUpdateParams::TaxConfiguration::Anrok, Orb::Models::CustomerUpdateParams::TaxConfiguration::Stripe, Orb::Models::CustomerUpdateParams::TaxConfiguration::Taxwire)]
       end
     end
   end
