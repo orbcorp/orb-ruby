@@ -315,9 +315,6 @@ module Orb
       #   A payment method represents a customer's stored payment instrument held with an
       #   external payment provider (such as Adyen or Stripe).
       #
-      #   The serialization is intentionally minimal for now; provider-pulled details
-      #   (e.g. card display metadata) will be added over time.
-      #
       #   @return [Orb::Models::Customer::DefaultPaymentMethod, nil]
       optional :default_payment_method, -> { Orb::Customer::DefaultPaymentMethod }, nil?: true
 
@@ -564,9 +561,6 @@ module Orb
         #
         #   A payment method represents a customer's stored payment instrument held with an
         #   external payment provider (such as Adyen or Stripe).
-        #
-        #   The serialization is intentionally minimal for now; provider-pulled details
-        #   (e.g. card display metadata) will be added over time.
         #
         #   @param id [String] The Orb-assigned unique identifier for the payment method.
         #

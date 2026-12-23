@@ -284,9 +284,6 @@ module Orb
 
       # A payment method represents a customer's stored payment instrument held with an
       # external payment provider (such as Adyen or Stripe).
-      #
-      # The serialization is intentionally minimal for now; provider-pulled details
-      # (e.g. card display metadata) will be added over time.
       sig { returns(T.nilable(Orb::Customer::DefaultPaymentMethod)) }
       attr_reader :default_payment_method
 
@@ -605,9 +602,6 @@ module Orb
         billing_entity_id: nil,
         # A payment method represents a customer's stored payment instrument held with an
         # external payment provider (such as Adyen or Stripe).
-        #
-        # The serialization is intentionally minimal for now; provider-pulled details
-        # (e.g. card display metadata) will be added over time.
         default_payment_method: nil,
         # Settings Orb passes to a third-party invoicing provider (currently Stripe
         # Invoicing) when it creates this customer's invoices there. Only used when the
@@ -902,9 +896,6 @@ module Orb
 
         # A payment method represents a customer's stored payment instrument held with an
         # external payment provider (such as Adyen or Stripe).
-        #
-        # The serialization is intentionally minimal for now; provider-pulled details
-        # (e.g. card display metadata) will be added over time.
         sig do
           params(
             id: String,
