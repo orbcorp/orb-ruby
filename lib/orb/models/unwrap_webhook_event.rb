@@ -231,7 +231,9 @@ module Orb
       # Issued when a subscription plan version change is scheduled.
       variant -> { Orb::SubscriptionPlanVersionChangeScheduledWebhookEvent }
 
-      # Issued when a subscription plan version has changed.
+      # Issued when a subscription's plan version has changed. A plan migration may move subscriptions that have
+      # no customizations without issuing this event for each one; use `plan.migration_completed` to learn that such
+      # a migration has finished.
       variant -> { Orb::SubscriptionPlanVersionChangedWebhookEvent }
 
       # Issued when a subscription's rated spend, before credits and adjustments, exceeds a pre-configured amount threshold.
