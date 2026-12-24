@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.74.0](https://github.com/orbcorp/orb-ruby/compare/v1.73.0...v1.74.0) (2026-12-24)
+
+
+### Features
+
+* **api:** add payment method create, list, and delete endpoints ([ce4920b](https://github.com/orbcorp/orb-ruby/commit/ce4920b2b9afc26932d85fd73bfb8c16a0ac6daf))
+* **api:** api update ([b52e4fe](https://github.com/orbcorp/orb-ruby/commit/b52e4fe1a8e260be19e1f3b379a7ec885f037e86))
+* **api:** api update ([7834398](https://github.com/orbcorp/orb-ruby/commit/7834398f1f863c73283480d68cd7ecbf493a9b90))
+
 ## [1.73.0](https://github.com/orbcorp/orb-ruby/compare/v1.72.0...v1.73.0) (2026-12-20)
 
 
