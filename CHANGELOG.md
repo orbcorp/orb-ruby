@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.75.0](https://github.com/orbcorp/orb-ruby/compare/v1.74.0...v1.75.0) (2026-12-25)
+
+
+### Features
+
+* **api:** Add unlisted Taxwire tax integration page ([#3316](https://github.com/orbcorp/orb-ruby/issues/3316)) ([70c7ffa](https://github.com/orbcorp/orb-ruby/commit/70c7ffa878979ec5b710adf0665591c415c0745f))
+
 ## [1.74.0](https://github.com/orbcorp/orb-ruby/compare/v1.73.0...v1.74.0) (2026-12-24)
 
 
