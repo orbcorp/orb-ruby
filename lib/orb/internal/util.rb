@@ -274,6 +274,7 @@ module Orb
             ""
           in [String => p, *interpolations]
             encoded = interpolations.map { encode_path(_1) }
+            raise ArgumentError.new("Path parameters can't be '.' or '..'") if encoded.intersect?([".", ".."])
             format(p, *encoded)
           end
         end

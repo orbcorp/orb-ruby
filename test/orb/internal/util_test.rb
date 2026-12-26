@@ -164,6 +164,14 @@ class Orb::Test::UtilUriHandlingTest < Minitest::Test
       )
     end
   end
+
+  def test_interpolate_path
+    util = Orb::Internal::Util
+    assert_equal("invoices/a%2Fb..c", util.interpolate_path(["invoices/%1$s", "a/b..c"]))
+    [".", ".."].each do |id|
+      assert_raises(ArgumentError) { util.interpolate_path(["invoices/%1$s", id]) }
+    end
+  end
 end
 
 class Orb::Test::RegexMatchTest < Minitest::Test
