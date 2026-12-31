@@ -63,19 +63,29 @@ module Orb
           }
         end
 
-        type amount = { amount_discount: String, discount_type: :amount }
+        type amount =
+          { amount_discount: String, discount_type: :amount, currency: String }
 
         class Amount < Orb::Internal::Type::BaseModel
           attr_accessor amount_discount: String
 
           attr_accessor discount_type: :amount
 
+          attr_reader currency: String?
+
+          def currency=: (String) -> String
+
           def initialize: (
             amount_discount: String,
+            ?currency: String,
             ?discount_type: :amount
           ) -> void
 
-          def to_hash: -> { amount_discount: String, discount_type: :amount }
+          def to_hash: -> {
+            amount_discount: String,
+            discount_type: :amount,
+            currency: String
+          }
         end
 
         def self?.variants: -> ::Array[Orb::Models::CouponCreateParams::discount]

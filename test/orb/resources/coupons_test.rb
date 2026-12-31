@@ -18,6 +18,7 @@ class Orb::Test::Resources::CouponsTest < Orb::Test::ResourceTest
       response => {
         id: String,
         archived_at: Time | nil,
+        currency: String | nil,
         discount: Orb::Coupon::Discount,
         duration_in_months: Integer | nil,
         max_redemptions: Integer | nil,
@@ -45,6 +46,7 @@ class Orb::Test::Resources::CouponsTest < Orb::Test::ResourceTest
       row => {
         id: String,
         archived_at: Time | nil,
+        currency: String | nil,
         discount: Orb::Coupon::Discount,
         duration_in_months: Integer | nil,
         max_redemptions: Integer | nil,
@@ -65,6 +67,7 @@ class Orb::Test::Resources::CouponsTest < Orb::Test::ResourceTest
       response => {
         id: String,
         archived_at: Time | nil,
+        currency: String | nil,
         discount: Orb::Coupon::Discount,
         duration_in_months: Integer | nil,
         max_redemptions: Integer | nil,
@@ -85,6 +88,7 @@ class Orb::Test::Resources::CouponsTest < Orb::Test::ResourceTest
       response => {
         id: String,
         archived_at: Time | nil,
+        currency: String | nil,
         discount: Orb::Coupon::Discount,
         duration_in_months: Integer | nil,
         max_redemptions: Integer | nil,

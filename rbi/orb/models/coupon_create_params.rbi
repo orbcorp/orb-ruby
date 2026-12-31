@@ -136,16 +136,38 @@ module Orb
           sig { returns(Symbol) }
           attr_accessor :discount_type
 
+          # An ISO 4217 currency string for the discount amount. The coupon can only be
+          # redeemed on subscriptions invoiced in this currency.
+          sig { returns(T.nilable(String)) }
+          attr_reader :currency
+
+          sig { params(currency: String).void }
+          attr_writer :currency
+
           sig do
-            params(amount_discount: String, discount_type: Symbol).returns(
-              T.attached_class
-            )
+            params(
+              amount_discount: String,
+              currency: String,
+              discount_type: Symbol
+            ).returns(T.attached_class)
           end
-          def self.new(amount_discount:, discount_type: :amount)
+          def self.new(
+            amount_discount:,
+            # An ISO 4217 currency string for the discount amount. The coupon can only be
+            # redeemed on subscriptions invoiced in this currency.
+            currency: nil,
+            discount_type: :amount
+          )
           end
 
           sig do
-            override.returns({ amount_discount: String, discount_type: Symbol })
+            override.returns(
+              {
+                amount_discount: String,
+                discount_type: Symbol,
+                currency: String
+              }
+            )
           end
           def to_hash
           end

@@ -14,6 +14,12 @@ module Orb
       sig { returns(T.nilable(Time)) }
       attr_accessor :archived_at
 
+      # The currency or custom pricing unit of an amount discount coupon. The coupon can
+      # only be redeemed on subscriptions invoiced in it. `null` for percentage discount
+      # coupons.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :currency
+
       sig { returns(Orb::Coupon::Discount::Variants) }
       attr_accessor :discount
 
@@ -44,6 +50,7 @@ module Orb
         params(
           id: String,
           archived_at: T.nilable(Time),
+          currency: T.nilable(String),
           discount:
             T.any(Orb::PercentageDiscount::OrHash, Orb::AmountDiscount::OrHash),
           duration_in_months: T.nilable(Integer),
@@ -58,6 +65,10 @@ module Orb
         # An archived coupon can no longer be redeemed. Active coupons will have a value
         # of null for `archived_at`; this field will be non-null for archived coupons.
         archived_at:,
+        # The currency or custom pricing unit of an amount discount coupon. The coupon can
+        # only be redeemed on subscriptions invoiced in it. `null` for percentage discount
+        # coupons.
+        currency:,
         discount:,
         # This allows for a coupon's discount to apply for a limited time (determined in
         # months); a `null` value here means "unlimited time".
@@ -77,6 +88,7 @@ module Orb
           {
             id: String,
             archived_at: T.nilable(Time),
+            currency: T.nilable(String),
             discount: Orb::Coupon::Discount::Variants,
             duration_in_months: T.nilable(Integer),
             max_redemptions: T.nilable(Integer),

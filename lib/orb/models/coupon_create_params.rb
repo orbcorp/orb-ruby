@@ -82,8 +82,21 @@ module Orb
           #   @return [Symbol, :amount]
           required :discount_type, const: :amount
 
-          # @!method initialize(amount_discount:, discount_type: :amount)
+          # @!attribute currency
+          #   An ISO 4217 currency string for the discount amount. The coupon can only be
+          #   redeemed on subscriptions invoiced in this currency.
+          #
+          #   @return [String, nil]
+          optional :currency, String
+
+          # @!method initialize(amount_discount:, currency: nil, discount_type: :amount)
+          #   Some parameter documentations has been truncated, see
+          #   {Orb::Models::CouponCreateParams::Discount::Amount} for more details.
+          #
           #   @param amount_discount [String]
+          #
+          #   @param currency [String] An ISO 4217 currency string for the discount amount. The coupon can only be rede
+          #
           #   @param discount_type [Symbol, :amount]
         end
 

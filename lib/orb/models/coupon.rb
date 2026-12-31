@@ -17,6 +17,14 @@ module Orb
       #   @return [Time, nil]
       required :archived_at, Time, nil?: true
 
+      # @!attribute currency
+      #   The currency or custom pricing unit of an amount discount coupon. The coupon can
+      #   only be redeemed on subscriptions invoiced in it. `null` for percentage discount
+      #   coupons.
+      #
+      #   @return [String, nil]
+      required :currency, String, nil?: true
+
       # @!attribute discount
       #
       #   @return [Orb::Models::PercentageDiscount, Orb::Models::AmountDiscount]
@@ -48,7 +56,7 @@ module Orb
       #   @return [Integer]
       required :times_redeemed, Integer
 
-      # @!method initialize(id:, archived_at:, discount:, duration_in_months:, max_redemptions:, redemption_code:, times_redeemed:)
+      # @!method initialize(id:, archived_at:, currency:, discount:, duration_in_months:, max_redemptions:, redemption_code:, times_redeemed:)
       #   Some parameter documentations has been truncated, see {Orb::Models::Coupon} for
       #   more details.
       #
@@ -61,6 +69,8 @@ module Orb
       #   @param id [String] Also referred to as coupon_id in this documentation.
       #
       #   @param archived_at [Time, nil] An archived coupon can no longer be redeemed. Active coupons will have a value o
+      #
+      #   @param currency [String, nil] The currency or custom pricing unit of an amount discount coupon. The coupon can
       #
       #   @param discount [Orb::Models::PercentageDiscount, Orb::Models::AmountDiscount]
       #

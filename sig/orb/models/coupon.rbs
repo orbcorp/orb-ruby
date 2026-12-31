@@ -4,6 +4,7 @@ module Orb
       {
         id: String,
         archived_at: Time?,
+        currency: String?,
         discount: Orb::Models::Coupon::discount,
         duration_in_months: Integer?,
         max_redemptions: Integer?,
@@ -15,6 +16,8 @@ module Orb
       attr_accessor id: String
 
       attr_accessor archived_at: Time?
+
+      attr_accessor currency: String?
 
       attr_accessor discount: Orb::Models::Coupon::discount
 
@@ -29,6 +32,7 @@ module Orb
       def initialize: (
         id: String,
         archived_at: Time?,
+        currency: String?,
         discount: Orb::Models::Coupon::discount,
         duration_in_months: Integer?,
         max_redemptions: Integer?,
@@ -39,6 +43,7 @@ module Orb
       def to_hash: -> {
         id: String,
         archived_at: Time?,
+        currency: String?,
         discount: Orb::Models::Coupon::discount,
         duration_in_months: Integer?,
         max_redemptions: Integer?,
